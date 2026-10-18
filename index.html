@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lukono | Zero-Knowledge Password & Digital Identity Vault</title>
+  <meta name="description" content="Lukono is a modern, zero-knowledge password and 2FA vault. Encrypted locally with AES-256-GCM and synced privately via your own Google Drive AppData folder. No central servers. Complete autonomy.">
+  <meta name="keywords" content="password manager, zero knowledge, AES-256, 2FA authenticator, Google Drive sync, private vault, Lukono">
+  <meta name="author" content="Shouvik Pradhan">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/lukono_logo.png">
+  <link rel="apple-touch-icon" href="assets/lukono_logo.png">
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:title" content="Lukono — Zero-Knowledge Password & Identity Vault">
+  <meta property="og:description" content="Fortified client-side encrypted password manager. Private Google Drive AppData sync. Zero server honeypots.">
+  <meta property="og:image" content="assets/lukono_logo.png">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts: Outfit (Headings) & Inter (Body) & JetBrains Mono (Specs) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       Site Navigation Bar
+       ========================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-link" id="brandLogo">
+        <img src="assets/lukono_logo.png" alt="Lukono Logo" class="brand-logo">
+        <span class="brand-title">Lukono</span>
+        <span class="brand-badge">Vault</span>
+      </a>
+
+      <nav>
+        <ul class="nav-menu" id="navMenu">
+          <li class="nav-item"><a href="#features">Features</a></li>
+          <li class="nav-item"><a href="#security">Architecture</a></li>
+          <li class="nav-item"><a href="#drive-sync">Cloud Sync</a></li>
+          <li class="nav-item"><a href="#generator">Password Tool</a></li>
+          <li class="nav-item"><a href="#faq">FAQ</a></li>
+          <li class="nav-item"><a href="privacy.html">Privacy</a></li>
+          <li class="nav-item"><a href="terms.html">Terms</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#download" class="btn btn-primary" id="headerCtaBtn">Get Lukono</a>
+        <button class="mobile-toggle" aria-label="Toggle Navigation menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==========================================================================
+         Hero Section
+         ========================================================================== -->
+    <section class="hero-section" id="hero">
+      <div class="container">
+        <!-- Badge Pill -->
+        <div class="hero-pill">
+          <span class="dot"></span>
+          <span>Zero-Knowledge Architecture &bull; AES-256-GCM Authenticated Encryption</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="hero-title">
+          Your digital keys.<br>
+          <span class="gradient-text">Strictly in your hands.</span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="hero-subtitle">
+          Lukono is an offline-first, client-side encrypted password and 2FA vault. Your credentials and identities are locked with military-grade AES-256-GCM. We operate zero central databases — eliminating the central honeypot risk once and for all.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="hero-cta-group" id="download">
+          <a href="#download-info" class="download-badge-btn" id="playStoreBadge">
+            <svg viewBox="0 0 24 24">
+              <path d="M3.609 1.814L13.793 12 3.61 22.186A2.298 2.298 0 0 1 3 20.575V3.425c0-.64.225-1.228.609-1.611zM15.207 13.414l2.455 2.455-12.77 7.375 10.315-9.83zm0-2.828L4.892.756 17.662 8.13l-2.455 2.456zm1.414 1.414l3.754-2.167c.904-.522.904-1.372 0-1.894l-3.754-2.167-2.121 2.121 2.121 2.107z"/>
+            </svg>
+            <div>
+              <span class="badge-sub">Available for Android</span>
+              <span class="badge-title">Google Play</span>
+            </div>
+          </a>
+
+          <a href="#download-info" class="download-badge-btn" id="appStoreBadge">
+            <svg viewBox="0 0 24 24">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.61-.75 1.04-1.8 0.92-2.85-.9.04-2.02.6-2.66 1.34-.56.64-1.05 1.71-.92 2.74 1.02.08 2.05-.48 2.66-1.23z"/>
+            </svg>
+            <div>
+              <span class="badge-sub">Available for iOS</span>
+              <span class="badge-title">App Store</span>
+            </div>
+          </a>
+
+          <a href="#security" class="btn btn-secondary">
+            View Cryptographic Spec &rarr;
+          </a>
+        </div>
+
+        <!-- Hero Visual Mockup -->
+        <div class="hero-visual-wrapper">
+          <div class="vault-preview-card">
+            <div class="vault-card-header">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <img src="assets/lukono_logo.png" alt="Lukono Mini" style="width: 32px; height: 32px; border-radius: 8px;">
+                <div>
+                  <h3 style="font-size: 1.1rem; margin-bottom: 2px;">Personal Vault</h3>
+                  <span class="vault-meta">PBKDF2-SHA256 &bull; 100,000 Rounds &bull; AES-256-GCM</span>
+                </div>
+              </div>
+
+              <div class="vault-status-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+                <span>Hardware Locked &bull; Zero-Knowledge</span>
+              </div>
+            </div>
+
+            <div class="vault-items-grid">
+              <!-- Item 1: GitHub -->
+              <div class="vault-item-mock">
+                <div class="item-left">
+                  <div class="item-icon-box">⚡</div>
+                  <div class="item-info">
+                    <div class="item-name">GitHub Production</div>
+                    <div class="item-detail">shouvik126 &bull; ••••••••••••</div>
+                  </div>
+                </div>
+                <div class="totp-pill">
+                  <span class="totp-timer"></span>
+                  <span class="dynamic-totp">482 910</span>
+                </div>
+              </div>
+
+              <!-- Item 2: Google Workspace -->
+              <div class="vault-item-mock">
+                <div class="item-left">
+                  <div class="item-icon-box">☁️</div>
+                  <div class="item-info">
+                    <div class="item-name">Google Workspace</div>
+                    <div class="item-detail">shouvikpradhan126@gmail.com</div>
+                  </div>
+                </div>
+                <div class="totp-pill">
+                  <span class="totp-timer"></span>
+                  <span class="dynamic-totp">819 403</span>
+                </div>
+              </div>
+
+              <!-- Item 3: Banking Card -->
+              <div class="vault-item-mock">
+                <div class="item-left">
+                  <div class="item-icon-box">💳</div>
+                  <div class="item-info">
+                    <div class="item-name">Primary Visa Platinum</div>
+                    <div class="item-detail">•••• •••• •••• 4128 &bull; Exp 08/29</div>
+                  </div>
+                </div>
+                <span style="font-size: 0.8rem; color: var(--success); font-family: var(--font-mono);">Encrypted</span>
+              </div>
+
+              <!-- Item 4: Emergency Recovery Key -->
+              <div class="vault-item-mock">
+                <div class="item-left">
+                  <div class="item-icon-box">🔑</div>
+                  <div class="item-info">
+                    <div class="item-name">Offline Emergency Key</div>
+                    <div class="item-detail">X9K4-7MB2-P3ZQ-8VWT</div>
+                  </div>
+                </div>
+                <span style="font-size: 0.75rem; color: var(--accent); background: rgba(234, 88, 12, 0.1); padding: 4px 8px; border-radius: 4px; font-weight: 600;">24-Char Salt</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Trust & Compliance Banner
+         ========================================================================== -->
+    <section class="trust-banner">
+      <div class="container">
+        <div class="trust-flex">
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <span>AES-256-GCM Cryptography</span>
+          </div>
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><path d="M4.93 4.93l14.14 14.14"/>
+            </svg>
+            <span>No Central Lukono Servers</span>
+          </div>
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            <span>Google API Limited Use Compliant</span>
+          </div>
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+            <span>Biometric Secure Enclave Unlock</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Features Grid Section
+         ========================================================================== -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Engineered for Absolute Privacy</span>
+          <h2 class="section-title">Built like a fortress. Simple as a tap.</h2>
+          <p class="section-desc">
+            Most password managers store encrypted data on their own centralized corporate servers, turning millions of users into a single massive target. Lukono completely rethinks password security.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <!-- Card 1 -->
+          <div class="feature-card">
+            <div class="feature-icon-wrapper">🛡️</div>
+            <h3 class="feature-title">Zero-Knowledge Cryptography</h3>
+            <p class="feature-text">
+              Your Master Password derives a 256-bit encryption key locally on your device via PBKDF2 with 100,000 iterations. Plaintext credentials are never saved or sent to any server.
+            </p>
+            <span class="feature-tech-badge">PBKDF2-HMAC-SHA256 &bull; AES-256-GCM</span>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="feature-card">
+            <div class="feature-icon-wrapper">⏱️</div>
+            <h3 class="feature-title">Integrated 2FA Authenticator</h3>
+            <p class="feature-text">
+              Eliminate the need for a separate authenticator app. Lukono stores your TOTP secret keys and generates live 6-digit verification codes that count down right within your items.
+            </p>
+            <span class="feature-tech-badge">RFC 6238 TOTP Standard</span>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="feature-card">
+            <div class="feature-icon-wrapper">☁️</div>
+            <h3 class="feature-title">Private Google Drive Sync</h3>
+            <p class="feature-text">
+              Sync across your devices safely using Google Drive's isolated AppData sandbox. We never see your files, and Lukono cannot access any of your personal drive documents.
+            </p>
+            <span class="feature-tech-badge">drive.appdata OAuth Scope</span>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="feature-card">
+            <div class="feature-icon-wrapper">⚡</div>
+            <h3 class="feature-title">Biometric Instant Unlock</h3>
+            <p class="feature-text">
+              Unlock your vault seamlessly with Face ID, Touch ID, or Android BiometricPrompt. Master keys are sealed within your device's hardware Secure Enclave and KeyStore.
+            </p>
+            <span class="feature-tech-badge">Secure Enclave &bull; Android KeyStore</span>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="feature-card">
+            <div class="feature-icon-wrapper">🩺</div>
+            <h3 class="feature-title">Password Health & Audit</h3>
+            <p class="feature-text">
+              Audit your credentials offline. Detect reused passwords, identify weak passphrases, and view entropy scores without exposing any information to the internet.
+            </p>
+            <span class="feature-tech-badge">Local Offline Security Score</span>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="feature-card">
+            <div class="feature-icon-wrapper">🛟</div>
+            <h3 class="feature-title">Emergency Recovery Key</h3>
+            <p class="feature-text">
+              Receive a cryptographically derived 24-character emergency key during setup. Restore your vault offline if you ever forget your master password without any cloud backdoor.
+            </p>
+            <span class="feature-tech-badge">24-Character Alphanumeric Salt</span>
+          </div>
+        </div>
+
+        <!-- Google Drive Deep Dive Highlight Box -->
+        <div class="gdrive-highlight-box" id="drive-sync">
+          <div class="gdrive-box-header">
+            <div class="icon-badge">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 style="font-size: 1.35rem; margin-bottom: 2px;">Transparent Google Cloud Drive Sync</h3>
+              <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0;">How Lukono uses Google APIs strictly to your benefit</p>
+            </div>
+          </div>
+
+          <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6;">
+            When you turn on cloud sync in Lukono, we use Google's official Drive API to safeguard your backups in your personal Google account. Here is exactly what happens under the hood:
+          </p>
+
+          <div class="scope-pill">
+            Requested OAuth Scope: https://www.googleapis.com/auth/drive.appdata
+          </div>
+
+          <ul class="gdrive-points-list">
+            <li class="gdrive-point">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Restricted AppData Sandbox:</strong> Lukono writes strictly to <code>lukono_vault_sync.json</code> inside your private Google Drive app folder.</span>
+            </li>
+            <li class="gdrive-point">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Zero Personal File Access:</strong> Lukono CANNOT read, view, list, or delete your personal photos, documents, or spreadsheets in Drive.</span>
+            </li>
+            <li class="gdrive-point">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Client-Side Encrypted:</strong> Vault data is encrypted locally with AES-256-GCM <em>before</em> upload. Neither Google nor Lukono can decrypt it.</span>
+            </li>
+            <li class="gdrive-point">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Google Limited Use Compliance:</strong> We adhere fully to the Google API Services User Data Policy. No ad-tracking, no AI training, no data sales.</span>
+            </li>
+          </ul>
+
+          <div style="margin-top: 1.75rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+            <a href="privacy.html#google-api-policy" class="btn btn-secondary" style="font-size: 0.88rem;">Read Full Google Drive Disclosure &rarr;</a>
+            <a href="privacy.html#data-deletion" class="btn btn-secondary" style="font-size: 0.88rem;">Cloud Data Deletion Guide</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Security Architecture Deep Dive
+         ========================================================================== -->
+    <section class="section" id="security" style="background: rgba(14, 11, 10, 0.6); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Security Blueprint</span>
+          <h2 class="section-title">Cryptographic pipeline from input to storage</h2>
+          <p class="section-desc">
+            How your sensitive data is transformed, salted, encrypted, and isolated on your device.
+          </p>
+        </div>
+
+        <div class="comparison-table-wrapper" style="margin-bottom: 3.5rem;">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th style="width: 32%;">Security Dimension</th>
+                <th class="highlight" style="width: 34%;">Lukono Vault</th>
+                <th style="width: 34%;">Traditional Cloud Password Managers</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Encryption Location</strong></td>
+                <td class="highlight"><span class="check-icon">&#10003;</span> Exclusively client-side (On your device)</td>
+                <td>Client-side, but pushed to corporate cloud</td>
+              </tr>
+              <tr>
+                <td><strong>Central Database Honeypot</strong></td>
+                <td class="highlight"><span class="check-icon">&#10003;</span> <strong>Zero honeypot</strong> (No central servers exist)</td>
+                <td><span class="cross-icon">&#10007;</span> High-risk central server databases</td>
+              </tr>
+              <tr>
+                <td><strong>Cloud Storage Provider</strong></td>
+                <td class="highlight"><span class="check-icon">&#10003;</span> Your personal Google Drive AppData sandbox</td>
+                <td>Third-party company servers (AWS/Azure/Internal)</td>
+              </tr>
+              <tr>
+                <td><strong>Key Derivation Rounds</strong></td>
+                <td class="highlight"><span class="check-icon">&#10003;</span> PBKDF2-HMAC-SHA256 (100,000 iterations)</td>
+                <td>Varies (often 5,000 to 100,000 iterations)</td>
+              </tr>
+              <tr>
+                <td><strong>TOTP 2FA Authenticator</strong></td>
+                <td class="highlight"><span class="check-icon">&#10003;</span> Built-in natively inside the vault</td>
+                <td>Requires paid subscription or separate app</td>
+              </tr>
+              <tr>
+                <td><strong>Data Monetization / Ads</strong></td>
+                <td class="highlight"><span class="check-icon">&#10003;</span> Strictly prohibited (Google Limited Use)</td>
+                <td>Tracking analytics, cross-app profiling</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Interactive Live Password Generator Tool
+         ========================================================================== -->
+    <section class="section" id="generator">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Interactive Security Tool</span>
+          <h2 class="section-title">Cryptographic Password Generator</h2>
+          <p class="section-desc">
+            Test the same cryptographic generator running inside Lukono right in your browser. Powered by <code>window.crypto.getRandomValues</code>.
+          </p>
+        </div>
+
+        <div class="interactive-tool-box">
+          <div class="pwd-output-wrapper">
+            <input type="text" id="pwdOutput" class="pwd-output-field" readonly aria-label="Generated Password">
+            <button class="pwd-copy-btn" id="copyPwdBtn" type="button" aria-label="Copy password to clipboard">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span>Copy</span>
+            </button>
+          </div>
+
+          <div class="strength-meter-bar">
+            <div class="strength-meter-fill" id="strengthFill"></div>
+          </div>
+
+          <div class="tool-controls-grid">
+            <div class="length-control">
+              <label for="pwdLength" style="font-weight: 600; color: var(--text-primary); font-size: 0.95rem;">Password Length</label>
+              <input type="range" id="pwdLength" class="length-slider" min="8" max="64" value="20">
+              <span class="length-val-badge" id="lengthVal">20</span>
+            </div>
+
+            <div class="checkbox-options-row">
+              <label class="custom-checkbox">
+                <input type="checkbox" id="incUppercase" checked>
+                <span>Uppercase (A-Z)</span>
+              </label>
+              <label class="custom-checkbox">
+                <input type="checkbox" id="incLowercase" checked>
+                <span>Lowercase (a-z)</span>
+              </label>
+              <label class="custom-checkbox">
+                <input type="checkbox" id="incNumbers" checked>
+                <span>Numbers (0-9)</span>
+              </label>
+              <label class="custom-checkbox">
+                <input type="checkbox" id="incSymbols" checked>
+                <span>Symbols (!@#$%)</span>
+              </label>
+            </div>
+
+            <div style="margin-top: 1rem; display: flex; justify-content: flex-end;">
+              <button class="btn btn-secondary" id="regenerateBtn" type="button" style="font-size: 0.9rem;">
+                🔄 Generate New
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         FAQ Section
+         ========================================================================== -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Got Questions?</span>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+          <p class="section-desc">
+            Everything you need to know about Lukono's security model, backups, and privacy guarantees.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <!-- Item 1 -->
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>What happens if I forget my Master Password?</span>
+              <span class="faq-icon">&#9662;</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Because Lukono employs strict Zero-Knowledge encryption, there is no master password reset on any server. However, during initial setup, you are provided with a <strong>24-character Emergency Recovery Key</strong>. If you wrote down or printed this key, you can restore your vault offline at any time. If you lose both your master password and your recovery key, your encrypted data cannot be recovered.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Does Lukono have access to my personal Google Drive files?</span>
+              <span class="faq-icon">&#9662;</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                <strong>No, absolutely not.</strong> Lukono requests only the <code>drive.appdata</code> scope, which grants access solely to a hidden, isolated application folder used for saving <code>lukono_vault_sync.json</code>. Lukono has zero visibility into your Google Drive documents, photos, or personal folders.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Can Lukono or Google read my passwords in the cloud backup?</span>
+              <span class="faq-icon">&#9662;</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                <strong>No.</strong> Your vault is encrypted end-to-end on your device with authenticated AES-256-GCM before it ever leaves your phone. What travels over the network and resides on Google Drive is an unreadable encrypted ciphertext payload. Only your master key (which never leaves your device) can decrypt it.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Can I use Lukono completely offline without an account?</span>
+              <span class="faq-icon">&#9662;</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                <strong>Yes!</strong> Lukono is built offline-first. You are never forced to sign in with Google or connect to any network. All passwords, cards, notes, and TOTP 2FA codes function 100% locally.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 5 -->
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>How do I delete my vault and remote cloud data?</span>
+              <span class="faq-icon">&#9662;</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                You can delete your local vault at any time via <code>Settings &gt; Reset Vault</code>. To delete your cloud backup, select <strong>"Delete Cloud Backup"</strong> in the in-app Sync Center, or visit <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">myaccount.google.com/permissions</a> to disconnect Lukono immediately.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Call to Action Banner
+         ========================================================================== -->
+    <section class="section" id="download-info">
+      <div class="container">
+        <div class="cta-banner">
+          <h2 class="cta-title">Take absolute control of your digital identity.</h2>
+          <p class="cta-desc">
+            Download Lukono today. Zero servers. Zero tracking. Zero subscription locks. Pure, uncompromised security in your hands.
+          </p>
+          <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+            <a href="privacy.html" class="btn btn-secondary">Review Privacy Policy</a>
+            <a href="terms.html" class="btn btn-secondary">Review Terms of Service</a>
+            <a href="mailto:shouvikpradhan126@gmail.com" class="btn btn-primary">Contact Developer</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       Site Footer
+       ========================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-link">
+            <img src="assets/lukono_logo.png" alt="Lukono Logo" class="brand-logo">
+            <span class="brand-title">Lukono</span>
+          </a>
+          <p>
+            Zero-knowledge, client-side encrypted password & identity manager. Built for absolute privacy and personal security.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#security">Security Architecture</a></li>
+            <li><a href="#drive-sync">Cloud Backup</a></li>
+            <li><a href="#generator">Password Tool</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Compliance & Legal</h4>
+          <ul class="footer-links">
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="privacy.html#google-api-policy">Google API Limited Use</a></li>
+            <li><a href="privacy.html#data-deletion">Data Deletion Policy</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Support</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:shouvikpradhan126@gmail.com">Contact Developer</a></li>
+            <li><a href="#faq">Frequently Asked Questions</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          &copy; 2026 Lukono. Developed by Shouvik Pradhan. All rights reserved.
+        </div>
+        <div style="font-size: 0.8rem; color: var(--text-dim);">
+          Adheres to Google API Services User Data Policy (Limited Use) &bull; AES-256-GCM
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

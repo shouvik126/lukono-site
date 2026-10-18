@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms of Service | Lukono - Zero-Knowledge Password Vault</title>
+  <meta name="description" content="Terms of Service for Lukono Password Vault. Learn about user responsibilities, zero-knowledge architecture, and service terms.">
+  <meta name="author" content="Shouvik Pradhan">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/lukono_logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-link" id="brandLogo">
+        <img src="assets/lukono_logo.png" alt="Lukono Logo" class="brand-logo">
+        <span class="brand-title">Lukono</span>
+        <span class="brand-badge">Vault</span>
+      </a>
+
+      <nav>
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="index.html#features">Features</a></li>
+          <li class="nav-item"><a href="index.html#security">Security</a></li>
+          <li class="nav-item"><a href="index.html#drive-sync">Cloud Sync</a></li>
+          <li class="nav-item"><a href="index.html#generator">Generator</a></li>
+          <li class="nav-item"><a href="privacy.html">Privacy Policy</a></li>
+          <li class="nav-item"><a href="terms.html" class="active">Terms of Service</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-secondary">Back to Home</a>
+        <button class="mobile-toggle" aria-label="Toggle Navigation">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Legal Page Header -->
+  <header class="legal-page-header">
+    <div class="container">
+      <span class="section-tag">Legal Agreement</span>
+      <h1 class="section-title">Terms of Service</h1>
+      <div class="legal-header-meta">
+        <span><strong>Effective Date:</strong> October 18, 2026</span>
+        <span><strong>Application:</strong> Lukono (<code>com.shouvikpradhan.lukono</code>)</span>
+        <span><strong>Developer:</strong> Shouvik Pradhan</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Legal Main Content Area -->
+  <main class="container">
+    <div class="legal-layout">
+      <!-- Table of Contents Sidebar -->
+      <aside class="legal-toc-wrapper">
+        <div class="legal-toc-title">Contents</div>
+        <ul class="legal-toc-links">
+          <li><a href="#acceptance">1. Acceptance of Terms</a></li>
+          <li><a href="#zero-knowledge">2. Zero-Knowledge & Master Password</a></li>
+          <li><a href="#services">3. Description of Services</a></li>
+          <li><a href="#acceptable-use">4. Acceptable Use Policy</a></li>
+          <li><a href="#cloud-backup">5. Cloud Backup & Google Drive</a></li>
+          <li><a href="#intellectual-property">6. Intellectual Property</a></li>
+          <li><a href="#disclaimer">7. Disclaimer of Warranties</a></li>
+          <li><a href="#liability">8. Limitation of Liability</a></li>
+          <li><a href="#termination">9. Termination & Account Deletion</a></li>
+          <li><a href="#governing-law">10. Governing Law & Contact</a></li>
+        </ul>
+      </aside>
+
+      <!-- Terms Text -->
+      <article class="legal-content">
+        <section id="acceptance">
+          <h2>1. Acceptance of Terms</h2>
+          <p>
+            Please read these Terms of Service ("Terms") carefully before downloading, installing, or using <strong>Lukono</strong> ("the Application" or "Service"), created and maintained by <strong>Shouvik Pradhan</strong> ("Developer," "we," or "us").
+          </p>
+          <p>
+            By downloading, installing, accessing, or using Lukono, you agree to be bound by these Terms and our <a href="privacy.html">Privacy Policy</a>. If you do not agree to these Terms, do not install, copy, or use the Application.
+          </p>
+        </section>
+
+        <section id="zero-knowledge">
+          <h2>2. Zero-Knowledge Model & Master Password Responsibility</h2>
+          
+          <div class="legal-alert">
+            <h3 style="margin-top:0; color: var(--accent);">CRITICAL SECURITY & DATA LOSS NOTICE:</h3>
+            <p>
+              Lukono operates strictly on a <strong>Zero-Knowledge Cryptographic Model</strong>. Your vault encryption key is derived exclusively on your physical device from your Master Password using PBKDF2-HMAC-SHA256. 
+            </p>
+            <p>
+              <strong>WE DO NOT STORE, TRANSMIT, OR HAVE ACCESS TO YOUR MASTER PASSWORD OR EMERGENCY RECOVERY KEY.</strong>
+            </p>
+            <p style="margin-bottom:0;">
+              There is <strong>no "Forgot Password" or recovery backdoor</strong>. If you lose or forget both your Master Password and your 24-character Emergency Recovery Key, your encrypted data cannot be decrypted by us, by Google, or by any third party, resulting in irreversible loss of your vault records.
+            </p>
+          </div>
+
+          <p>As a user of Lukono, you acknowledge and agree that:</p>
+          <ul>
+            <li>You are solely responsible for creating a strong Master Password and keeping it confidential.</li>
+            <li>You are solely responsible for printing or securely writing down your 24-character Emergency Recovery Key provided during initial vault setup.</li>
+            <li>We bear no responsibility or liability for lost, locked, or inaccessible vault data resulting from forgotten passwords or lost recovery keys.</li>
+          </ul>
+        </section>
+
+        <section id="services">
+          <h2>3. Description of Services</h2>
+          <p>
+            Lukono is an offline-first, client-side encrypted password and digital credentials manager. Features include:
+          </p>
+          <ul>
+            <li>Locally encrypted vault storage for logins, secure notes, credit cards, and digital identities.</li>
+            <li>Integrated Time-Based One-Time Password (TOTP / 2FA) authenticator code generator.</li>
+            <li>Cryptographically secure random password and passphrase generator.</li>
+            <li>Vault health auditor detecting duplicate or weak passwords.</li>
+            <li>Biometric unlock integration via operating system hardware modules (Face ID, Touch ID, Fingerprint).</li>
+            <li>Optional user-directed encrypted backup and synchronization using Google Drive AppData storage.</li>
+          </ul>
+        </section>
+
+        <section id="acceptable-use">
+          <h2>4. Acceptable Use Policy</h2>
+          <p>You agree to use Lukono only for lawful purposes in accordance with these Terms. You agree not to:</p>
+          <ul>
+            <li>Use the Application for any unlawful, fraudulent, or malicious purpose.</li>
+            <li>Attempt to reverse engineer, decompile, disassemble, or extract source code from the Application, except where permitted by applicable open-source licenses.</li>
+            <li>Circumvent, disable, or tamper with any security or cryptographic features of the Application.</li>
+            <li>Store illegal content, malicious software, or credentials obtained through unauthorized or unlawful access.</li>
+          </ul>
+        </section>
+
+        <section id="cloud-backup">
+          <h2>5. Cloud Backup & Google Drive Integration</h2>
+          <p>
+            Lukono offers an optional cloud backup feature powered by the Google Drive API. When using this feature:
+          </p>
+          <ul>
+            <li>Your vault is encrypted with AES-256-GCM on your device <em>prior</em> to being uploaded.</li>
+            <li>The backup file is saved strictly in Google Drive's hidden Application Data folder (<code>appDataFolder</code>) as <code>lukono_vault_sync.json</code>.</li>
+            <li>You are responsible for maintaining the security of the Google Account you use for synchronization.</li>
+            <li>Google Drive service availability, quotas, and terms are governed by Google's respective Terms of Service and Privacy Policy.</li>
+          </ul>
+        </section>
+
+        <section id="intellectual-property">
+          <h2>6. Intellectual Property Rights</h2>
+          <p>
+            The Lukono name, logo, original designs, user interface, and proprietary software are owned by Shouvik Pradhan and are protected by applicable copyright, trademark, and intellectual property laws.
+          </p>
+          <p>
+            Subject to your compliance with these Terms, you are granted a limited, personal, non-exclusive, non-transferable, revocable license to install and use the Application on compatible devices for personal or internal organizational use.
+          </p>
+        </section>
+
+        <section id="disclaimer">
+          <h2>7. Disclaimer of Warranties</h2>
+          <div class="legal-alert">
+            <p>
+              <strong>"AS IS" AND "AS AVAILABLE" BASIS:</strong> THE APPLICATION IS PROVIDED ON AN "AS IS" AND "AS AVAILABLE" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, ACCURACY, AND NON-INFRINGEMENT.
+            </p>
+            <p style="margin-bottom:0;">
+              WE DO NOT WARRANT THAT THE OPERATION OF LUKONO WILL BE UNINTERRUPTED, BUG-FREE, OR COMPLETELY IMMUNE TO HARDWARE FAILURES, OPERATING SYSTEM INCOMPATIBILITIES, OR SECURITY THREATS ON A COMPROMISED DEVICE (SUCH AS MALWARE OR KEYLOGGERS ON ROOTED / JAILBROKEN HARDWARE).
+            </p>
+          </div>
+        </section>
+
+        <section id="liability">
+          <h2>8. Limitation of Liability</h2>
+          <p>
+            TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL SHOUVIK PRADHAN OR ANY CONTRIBUTORS BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, INCLUDING WITHOUT LIMITATION LOSS OF DATA, LOSS OF PROFITS, LOSS OF REPUTATION, SYSTEM DOWNTIME, OR HARDWARE MALFUNCTION ARISING FROM OR RELATED TO YOUR USE OF OR INABILITY TO USE THE APPLICATION.
+          </p>
+          <p>
+            IN JURISDICTIONS WHERE LIMITATIONS OF LIABILITY FOR CONSEQUENTIAL OR INCIDENTAL DAMAGES ARE NOT PERMITTED, OUR LIABILITY SHALL BE LIMITED TO THE FULLEST EXTENT PERMITTED BY LAW.
+          </p>
+        </section>
+
+        <section id="termination">
+          <h2>9. Termination & Account Deletion</h2>
+          <p>
+            You may terminate this agreement at any time by deleting the Application and removing any stored backups from your Google Drive. 
+          </p>
+          <p>
+            We reserve the right to modify, suspend, or discontinue the Application or any part thereof at any time without prior notice.
+          </p>
+        </section>
+
+        <section id="governing-law">
+          <h2>10. Governing Law & Contact Information</h2>
+          <p>
+            These Terms shall be governed by and construed in accordance with applicable laws, without giving effect to any principles of conflicts of law.
+          </p>
+          <p>
+            We may revise these Terms at any time by updating this document. Continued use of Lukono after modifications constitute your acceptance of the revised Terms.
+          </p>
+
+          <div class="contact-card">
+            <h3 style="margin-top:0;">Contact Information</h3>
+            <p>If you have questions, inquiries, or legal notices concerning these Terms of Service, please reach out to:</p>
+            <p>
+              <strong>Developer:</strong> Shouvik Pradhan<br>
+              <strong>Application:</strong> Lukono<br>
+              <strong>Email:</strong> <a href="mailto:shouvikpradhan126@gmail.com">shouvikpradhan126@gmail.com</a><br>
+              <strong>Website:</strong> <a href="index.html">Lukono Home</a>
+            </p>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-link">
+            <img src="assets/lukono_logo.png" alt="Lukono Logo" class="brand-logo">
+            <span class="brand-title">Lukono</span>
+          </a>
+          <p>
+            Zero-knowledge, client-side encrypted password & identity manager. Built for absolute privacy and personal security.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html#features">Features</a></li>
+            <li><a href="index.html#security">Security Architecture</a></li>
+            <li><a href="index.html#drive-sync">Cloud Backup</a></li>
+            <li><a href="index.html#generator">Password Tool</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Compliance & Legal</h4>
+          <ul class="footer-links">
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="privacy.html#google-api-policy">Google API Limited Use</a></li>
+            <li><a href="privacy.html#data-deletion">Data Deletion Policy</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Support</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:shouvikpradhan126@gmail.com">Contact Developer</a></li>
+            <li><a href="index.html#faq">Frequently Asked Questions</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          &copy; 2026 Lukono. Developed by Shouvik Pradhan. All rights reserved.
+        </div>
+        <div style="font-size: 0.8rem; color: var(--text-dim);">
+          Encrypted with Client-Side AES-256-GCM &bull; Zero-Knowledge
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

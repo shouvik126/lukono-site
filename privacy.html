@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy | Lukono - Zero-Knowledge Password Vault</title>
+  <meta name="description" content="Privacy Policy for Lukono Password Vault. Learn how we protect your digital identity with Zero-Knowledge encryption and our strict adherence to Google API Services User Data Policy.">
+  <meta name="author" content="Shouvik Pradhan">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/lukono_logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-link" id="brandLogo">
+        <img src="assets/lukono_logo.png" alt="Lukono Logo" class="brand-logo">
+        <span class="brand-title">Lukono</span>
+        <span class="brand-badge">Vault</span>
+      </a>
+
+      <nav>
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="index.html#features">Features</a></li>
+          <li class="nav-item"><a href="index.html#security">Security</a></li>
+          <li class="nav-item"><a href="index.html#drive-sync">Cloud Sync</a></li>
+          <li class="nav-item"><a href="index.html#generator">Generator</a></li>
+          <li class="nav-item"><a href="privacy.html" class="active">Privacy Policy</a></li>
+          <li class="nav-item"><a href="terms.html">Terms of Service</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-secondary">Back to Home</a>
+        <button class="mobile-toggle" aria-label="Toggle Navigation">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Legal Page Header -->
+  <header class="legal-page-header">
+    <div class="container">
+      <span class="section-tag">Legal & Compliance</span>
+      <h1 class="section-title">Privacy Policy</h1>
+      <div class="legal-header-meta">
+        <span><strong>Effective Date:</strong> October 18, 2026</span>
+        <span><strong>Application:</strong> Lukono (<code>com.shouvikpradhan.lukono</code>)</span>
+        <span><strong>Developer:</strong> Shouvik Pradhan</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Legal Main Content Area -->
+  <main class="container">
+    <div class="legal-layout">
+      <!-- Table of Contents Sidebar -->
+      <aside class="legal-toc-wrapper">
+        <div class="legal-toc-title">Contents</div>
+        <ul class="legal-toc-links">
+          <li><a href="#overview">1. Overview & Architecture</a></li>
+          <li><a href="#data-collection">2. Information Collection</a></li>
+          <li><a href="#google-api-policy">3. Google API & Drive Sync</a></li>
+          <li><a href="#limited-use">4. Limited Use Disclosure</a></li>
+          <li><a href="#data-storage">5. Cryptographic Storage</a></li>
+          <li><a href="#data-deletion">6. Data Deletion & Revocation</a></li>
+          <li><a href="#third-parties">7. Third-Party Services</a></li>
+          <li><a href="#children">8. Children's Privacy (COPPA)</a></li>
+          <li><a href="#user-rights">9. Your Rights (GDPR & CCPA)</a></li>
+          <li><a href="#contact">10. Contact Information</a></li>
+        </ul>
+      </aside>
+
+      <!-- Policy Text -->
+      <article class="legal-content">
+        <section id="overview">
+          <h2>1. Overview & Zero-Knowledge Architecture</h2>
+          <p>
+            Welcome to <strong>Lukono</strong> ("we," "our," or "the App"), developed by <strong>Shouvik Pradhan</strong>. Lukono is built with a singular premise: <strong>your digital secrets belong to you and only you.</strong>
+          </p>
+          <p>
+            Lukono operates on a strict <strong>Zero-Knowledge Cryptographic Architecture</strong>. This means that all sensitive records—including your logins, passwords, credit card numbers, notes, identities, and two-factor authentication (TOTP) keys—are encrypted and decrypted <strong>exclusively on your physical device</strong> using AES-256-GCM.
+          </p>
+          <div class="legal-alert legal-alert-success">
+            <strong>Key Privacy Guarantee:</strong> We do not operate central password databases. We do not have access to your Master Password, your encryption keys, or your unencrypted vault data. If a third party or government requests your vault data from us, we cannot provide it, because we do not possess it.
+          </div>
+        </section>
+
+        <section id="data-collection">
+          <h2>2. Information Collection & Usage</h2>
+          
+          <h3>A. Information We Do NOT Collect</h3>
+          <ul>
+            <li><strong>Master Passwords:</strong> Your Master Password is used strictly in-memory on your device to derive your 256-bit encryption key via PBKDF2-HMAC-SHA256 (100,000 iterations). It is never written to disk unhashed and is never transmitted over any network.</li>
+            <li><strong>Vault Contents:</strong> We do not collect or monitor your stored credentials, website URLs, card numbers, or notes.</li>
+            <li><strong>Biometric Data:</strong> When you enable Face ID, Touch ID, or Android Biometric Authentication, biometric verification is executed entirely by your operating system's hardware security module (Secure Enclave / Android KeyStore). Lukono never has access to your biometric samples or raw scan data.</li>
+            <li><strong>Activity Tracking & Profiling:</strong> We do not track websites you visit, do not serve advertisements, and do not profile user behavior.</li>
+          </ul>
+
+          <h3>B. Information Processed Locally on Device</h3>
+          <ul>
+            <li><strong>Local Encrypted Database:</strong> Your vault is stored in a local SQLite database encrypted with SQL-level / authenticated application encryption.</li>
+            <li><strong>Application Settings:</strong> Non-sensitive user preferences (e.g., theme mode, auto-lock timeout preferences, biometric toggle) stored locally in your device's secured preferences storage.</li>
+          </ul>
+        </section>
+
+        <section id="google-api-policy">
+          <h2>3. Google API Services & Google Drive Sync</h2>
+          <p>
+            Lukono provides an optional, user-initiated cloud synchronization feature utilizing <strong>Google Drive</strong>. This feature is completely optional; you may use Lukono in 100% offline mode without ever signing in to Google.
+          </p>
+
+          <p>If you choose to sign in with your Google Account to synchronize your vault, the following conditions strictly apply:</p>
+
+          <div class="legal-alert">
+            <p><strong>Google OAuth Scope Requested:</strong></p>
+            <code>https://www.googleapis.com/auth/drive.appdata</code> (Google Drive Application Data Folder)
+          </div>
+
+          <h3>Strict Limitations of our Google Drive Integration:</h3>
+          <ol>
+            <li>
+              <strong>Isolated AppData Folder Only:</strong> The requested scope allows Lukono to write and read files <em>only</em> within a hidden, dedicated application folder (<code>appDataFolder</code>) named <code>lukono_vault_sync.json</code>.
+            </li>
+            <li>
+              <strong>NO Access to Personal Files:</strong> Lukono <strong>CANNOT and DOES NOT</strong> access, read, view, list, modify, or delete any of your personal Google Drive documents, spreadsheets, photos, videos, or other files.
+            </li>
+            <li>
+              <strong>End-to-End Client-Side Encryption:</strong> Before any vault data is uploaded to Google Drive, it is encrypted locally on your device with AES-256-GCM using your master key. Google receives only an encrypted binary payload. Google and Lukono are incapable of decrypting or inspecting your stored vault entries.
+            </li>
+            <li>
+              <strong>Authentication Token Handling:</strong> Google OAuth tokens are securely stored locally on your device using <code>flutter_secure_storage</code> (backed by Apple Keychain on iOS/macOS and Android KeyStore with EncryptedSharedPreferences on Android). Tokens are used only to communicate directly with Google's Drive API endpoints.
+            </li>
+          </ol>
+        </section>
+
+        <section id="limited-use">
+          <h2>4. Google API Services User Data Policy — Limited Use Disclosure</h2>
+          <div class="legal-alert legal-alert-success">
+            <p>
+              <strong>Lukono's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.</strong>
+            </p>
+          </div>
+          <p>Specifically, in accordance with Google Limited Use specifications:</p>
+          <ul>
+            <li>We <strong>do NOT</strong> transfer, sell, or rent Google user data to third parties under any circumstances.</li>
+            <li>We <strong>do NOT</strong> use Google user data for serving advertisements, personalized marketing, retargeting, or data brokering.</li>
+            <li>We <strong>do NOT</strong> use Google user data to train, improve, or fine-tune artificial intelligence (AI) or machine learning (ML) models.</li>
+            <li>We <strong>do NOT</strong> allow humans to read your Google user data unless required by applicable law, or when you explicitly give us written permission for customer support resolution.</li>
+          </ul>
+        </section>
+
+        <section id="data-storage">
+          <h2>5. Cryptographic Storage & Key Derivation Specifications</h2>
+          <p>Lukono employs defense-in-depth cryptographic standards to protect your sensitive data:</p>
+          <ul>
+            <li><strong>Key Derivation:</strong> PBKDF2-HMAC-SHA256 with 100,000 rounds and a cryptographically secure 256-bit random salt.</li>
+            <li><strong>Symmetric Encryption:</strong> AES-256-GCM (Galois/Counter Mode) authenticated encryption, providing both confidentiality and cryptographic integrity verification.</li>
+            <li><strong>Entropy:</strong> Hardware random number generator (<code>Random.secure()</code>) for Initialization Vectors (IVs) and salt generation.</li>
+            <li><strong>Recovery Key:</strong> A 24-character alphanumeric recovery key formatted into 4-character blocks, allowing offline restoration should you forget your password.</li>
+          </ul>
+        </section>
+
+        <section id="data-deletion">
+          <h2>6. Data Deletion, Retention, and Access Revocation</h2>
+          <p>You have full autonomy over your data at all times:</p>
+
+          <h3>A. Deleting Local Vault Data</h3>
+          <p>
+            You can delete your entire local vault, encryption keys, and preferences at any time by selecting <strong>"Reset Vault"</strong> within the Lukono Settings screen, or by uninstalling the application from your device.
+          </p>
+
+          <h3>B. Deleting Google Drive Cloud Backup</h3>
+          <p>You can remove your encrypted cloud backup through either of the following methods:</p>
+          <ol>
+            <li><strong>Within Lukono:</strong> Navigate to <code>Settings &gt; Sync Center</code> and select <strong>"Disconnect &amp; Delete Cloud Backup"</strong>. This calls the Google Drive API to immediately delete <code>lukono_vault_sync.json</code>.</li>
+            <li><strong>Via Google Account Settings:</strong>
+              <ul>
+                <li>Visit your Google Account settings at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">myaccount.google.com/permissions</a>.</li>
+                <li>Find <strong>Lukono</strong> in the list of third-party apps with account access and click <strong>"Delete all connections" / "Remove Access"</strong>.</li>
+                <li>To delete hidden data directly from Google Drive: Open Google Drive on the web &gt; Click the Gear icon (Settings) &gt; <strong>Settings</strong> &gt; <strong>Manage Apps</strong> &gt; Find <strong>Lukono</strong> &gt; Click <strong>Options</strong> &gt; <strong>Delete hidden app data</strong>.</li>
+              </ul>
+            </li>
+          </ol>
+        </section>
+
+        <section id="third-parties">
+          <h2>7. Third-Party Services & SDKs</h2>
+          <p>Lukono minimizes external dependencies. The app interacts with the following services:</p>
+          <ul>
+            <li><strong>Google Sign-In & Google Drive APIs:</strong> Used strictly for optional user authentication and encrypted backup storage in the AppData folder.</li>
+            <li><strong>Operating System Hardware Keystores:</strong> Apple Keychain (iOS/macOS) and Android KeyStore (Android) for hardware-backed token security.</li>
+          </ul>
+          <p>We do not integrate any third-party advertising SDKs, behavioral analytics platforms, or social trackers.</p>
+        </section>
+
+        <section id="children">
+          <h2>8. Children's Privacy (COPPA Compliance)</h2>
+          <p>
+            Lukono is not directed to individuals under the age of 13. We do not knowingly collect personal information from children under 13. If you become aware that a child has provided us with personal information, please contact us immediately, and we will take steps to remove such information.
+          </p>
+        </section>
+
+        <section id="user-rights">
+          <h2>9. Your Rights (GDPR & CCPA Compliance)</h2>
+          <p>Depending on your jurisdiction (such as the European Economic Area, United Kingdom, or California), you hold certain privacy rights regarding your personal information:</p>
+          <ul>
+            <li><strong>Right of Access & Portability:</strong> You can export your unencrypted or encrypted vault entries at any time directly through the app via standard JSON export.</li>
+            <li><strong>Right of Erasure ("Right to Be Forgotten"):</strong> Because we do not store your data on centralized servers, you can erase all data instantly by clearing the app data or uninstalling the app.</li>
+            <li><strong>Right to Withdraw Consent:</strong> You may disconnect Google Drive sync at any time in the app settings.</li>
+            <li><strong>Non-Discrimination:</strong> We do not sell your personal data. You will never receive discriminatory treatment for exercising your privacy rights.</li>
+          </ul>
+        </section>
+
+        <section id="contact">
+          <h2>10. Contact Information & Policy Updates</h2>
+          <p>
+            We may update this Privacy Policy from time to time to reflect changes in our legal obligations or application updates. Any updates will be posted to this page with an updated "Effective Date."
+          </p>
+
+          <div class="contact-card">
+            <h3 style="margin-top:0;">Developer Contact</h3>
+            <p>If you have any questions, concerns, or requests regarding this Privacy Policy or your personal data, please contact:</p>
+            <p>
+              <strong>Developer:</strong> Shouvik Pradhan<br>
+              <strong>Application Name:</strong> Lukono<br>
+              <strong>Package ID:</strong> <code>com.shouvikpradhan.lukono</code><br>
+              <strong>Email:</strong> <a href="mailto:shouvikpradhan126@gmail.com">shouvikpradhan126@gmail.com</a><br>
+              <strong>Website:</strong> <a href="index.html">Lukono Home</a>
+            </p>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-link">
+            <img src="assets/lukono_logo.png" alt="Lukono Logo" class="brand-logo">
+            <span class="brand-title">Lukono</span>
+          </a>
+          <p>
+            Zero-knowledge, client-side encrypted password & identity manager. Built for absolute privacy and personal security.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html#features">Features</a></li>
+            <li><a href="index.html#security">Security Architecture</a></li>
+            <li><a href="index.html#drive-sync">Cloud Backup</a></li>
+            <li><a href="index.html#generator">Password Tool</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Compliance & Legal</h4>
+          <ul class="footer-links">
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="privacy.html#google-api-policy">Google API Limited Use</a></li>
+            <li><a href="privacy.html#data-deletion">Data Deletion Policy</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Support</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:shouvikpradhan126@gmail.com">Contact Developer</a></li>
+            <li><a href="index.html#faq">Frequently Asked Questions</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          &copy; 2026 Lukono. Developed by Shouvik Pradhan. All rights reserved.
+        </div>
+        <div style="font-size: 0.8rem; color: var(--text-dim);">
+          Adheres to Google API Services User Data Policy (Limited Use)
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
