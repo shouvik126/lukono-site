@@ -61,6 +61,8 @@ Once GitHub Pages is live, use the following URLs for your application submissio
 | **Apple App Store Connect** | **App Information &gt; Privacy Policy URL** | `https://shouvik126.github.io/lukono-site/privacy.html` |
 | **Apple App Store Connect** | **Marketing URL / Support URL** | `https://shouvik126.github.io/lukono-site/` |
 
+The site's App Store buttons link to the live listing: `https://apps.apple.com/us/app/lukono-password-manager-2fa/id6831678055`. Paywall legal links in the app point to `privacy.html` and Apple's Standard EULA; the site's `terms.html#subscriptions` section covers Lukono Pro billing.
+
 *(If you attach a custom domain like `https://lukono.app`, replace the GitHub Pages prefix accordingly).*
 
 ---

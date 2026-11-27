@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy | Lukono - Zero-Knowledge Password Vault</title>
-  <meta name="description" content="Privacy Policy for Lukono Password Vault. Learn how we protect your digital identity with Zero-Knowledge encryption and our strict adherence to Google API Services User Data Policy.">
+  <meta name="description" content="Privacy Policy for Lukono Password Vault. Learn how we protect your digital identity with zero-knowledge encryption, how AutoFill, iCloud and Google Drive sync and Lukono Pro purchases work, and our adherence to the Google API Services User Data Policy.">
   <meta name="author" content="Shouvik Pradhan">
 
   <!-- Favicon -->
@@ -33,7 +33,7 @@
           <li class="nav-item"><a href="index.html#features">Features</a></li>
           <li class="nav-item"><a href="index.html#security">Security</a></li>
           <li class="nav-item"><a href="index.html#drive-sync">Cloud Sync</a></li>
-          <li class="nav-item"><a href="index.html#generator">Generator</a></li>
+          <li class="nav-item"><a href="index.html#pricing">Pricing</a></li>
           <li class="nav-item"><a href="privacy.html" class="active">Privacy Policy</a></li>
           <li class="nav-item"><a href="terms.html">Terms of Service</a></li>
         </ul>
@@ -52,7 +52,7 @@
       <span class="section-tag">Legal & Compliance</span>
       <h1 class="section-title">Privacy Policy</h1>
       <div class="legal-header-meta">
-        <span><strong>Effective Date:</strong> October 18, 2026</span>
+        <span><strong>Effective Date:</strong> November 27, 2026</span>
         <span><strong>Application:</strong> Lukono (<code>com.shouvikpradhan.lukono</code>)</span>
         <span><strong>Developer:</strong> Shouvik Pradhan</span>
       </div>
@@ -68,14 +68,18 @@
         <ul class="legal-toc-links">
           <li><a href="#overview">1. Overview & Architecture</a></li>
           <li><a href="#data-collection">2. Information Collection</a></li>
-          <li><a href="#google-api-policy">3. Google API & Drive Sync</a></li>
-          <li><a href="#limited-use">4. Limited Use Disclosure</a></li>
-          <li><a href="#data-storage">5. Cryptographic Storage</a></li>
-          <li><a href="#data-deletion">6. Data Deletion & Revocation</a></li>
-          <li><a href="#third-parties">7. Third-Party Services</a></li>
-          <li><a href="#children">8. Children's Privacy (COPPA)</a></li>
-          <li><a href="#user-rights">9. Your Rights (GDPR & CCPA)</a></li>
-          <li><a href="#contact">10. Contact Information</a></li>
+          <li><a href="#autofill">3. Password AutoFill</a></li>
+          <li><a href="#photos">4. Camera & Photos</a></li>
+          <li><a href="#cloud-sync">5. Cloud Sync: iCloud</a></li>
+          <li><a href="#google-api-policy">6. Google API & Drive Sync</a></li>
+          <li><a href="#limited-use">7. Limited Use Disclosure</a></li>
+          <li><a href="#purchases">8. Lukono Pro Purchases</a></li>
+          <li><a href="#data-storage">9. Cryptographic Storage</a></li>
+          <li><a href="#data-deletion">10. Data Deletion & Revocation</a></li>
+          <li><a href="#third-parties">11. Third-Party Services</a></li>
+          <li><a href="#children">12. Children's Privacy (COPPA)</a></li>
+          <li><a href="#user-rights">13. Your Rights (GDPR & CCPA)</a></li>
+          <li><a href="#contact">14. Contact Information</a></li>
         </ul>
       </aside>
 
@@ -87,35 +91,77 @@
             Welcome to <strong>Lukono</strong> ("we," "our," or "the App"), developed by <strong>Shouvik Pradhan</strong>. Lukono is built with a singular premise: <strong>your digital secrets belong to you and only you.</strong>
           </p>
           <p>
-            Lukono operates on a strict <strong>Zero-Knowledge Cryptographic Architecture</strong>. This means that all sensitive records—including your logins, passwords, credit card numbers, notes, identities, and two-factor authentication (TOTP) keys—are encrypted and decrypted <strong>exclusively on your physical device</strong> using AES-256-GCM.
+            Lukono operates on a strict <strong>Zero-Knowledge Cryptographic Architecture</strong>. All sensitive records—including your logins, passwords, payment cards, notes, identities, document photos, and two-factor authentication (TOTP) secrets—are encrypted and decrypted <strong>exclusively on your device</strong> using AES-256-GCM. There is no Lukono account and no Lukono server.
           </p>
           <div class="legal-alert legal-alert-success">
-            <strong>Key Privacy Guarantee:</strong> We do not operate central password databases. We do not have access to your Master Password, your encryption keys, or your unencrypted vault data. If a third party or government requests your vault data from us, we cannot provide it, because we do not possess it.
+            <strong>Key Privacy Guarantee:</strong> We do not operate central password databases. We do not have access to your Master Password, your encryption keys, or your unencrypted vault data. If a third party or government requests your vault data from us, we cannot provide it, because we do not possess it. Lukono collects no analytics and contains no advertising or tracking SDKs.
           </div>
         </section>
 
         <section id="data-collection">
           <h2>2. Information Collection & Usage</h2>
-          
+
           <h3>A. Information We Do NOT Collect</h3>
           <ul>
-            <li><strong>Master Passwords:</strong> Your Master Password is used strictly in-memory on your device to derive your 256-bit encryption key via PBKDF2-HMAC-SHA256 (100,000 iterations). It is never written to disk unhashed and is never transmitted over any network.</li>
-            <li><strong>Vault Contents:</strong> We do not collect or monitor your stored credentials, website URLs, card numbers, or notes.</li>
-            <li><strong>Biometric Data:</strong> When you enable Face ID, Touch ID, or Android Biometric Authentication, biometric verification is executed entirely by your operating system's hardware security module (Secure Enclave / Android KeyStore). Lukono never has access to your biometric samples or raw scan data.</li>
-            <li><strong>Activity Tracking & Profiling:</strong> We do not track websites you visit, do not serve advertisements, and do not profile user behavior.</li>
+            <li><strong>Master Passwords:</strong> Your Master Password is used in memory on your device to derive your 256-bit encryption key via PBKDF2-HMAC-SHA256 (100,000 iterations). It is never stored in plain text and is never transmitted over any network.</li>
+            <li><strong>Vault Contents:</strong> We do not collect or monitor your stored credentials, website addresses, card numbers, photos, or notes.</li>
+            <li><strong>Biometric Data:</strong> When you enable Face ID, Touch ID, or Android biometric authentication, verification is performed entirely by your operating system and device hardware (Secure Enclave / Android KeyStore). Lukono never has access to your biometric data.</li>
+            <li><strong>Personal and Payment Details:</strong> We do not receive your name, email address, Apple ID, or payment card details when you buy Lukono Pro. Apple processes all purchases (see <a href="#purchases">Section 8</a>).</li>
+            <li><strong>Activity Tracking & Profiling:</strong> We do not track websites you visit or apps you fill passwords into, do not serve advertisements, and do not profile user behavior.</li>
           </ul>
 
-          <h3>B. Information Processed Locally on Device</h3>
+          <h3>B. Information Processed Locally on Your Device</h3>
           <ul>
-            <li><strong>Local Encrypted Database:</strong> Your vault is stored in a local SQLite database encrypted with SQL-level / authenticated application encryption.</li>
-            <li><strong>Application Settings:</strong> Non-sensitive user preferences (e.g., theme mode, auto-lock timeout preferences, biometric toggle) stored locally in your device's secured preferences storage.</li>
+            <li><strong>Encrypted Vault Database:</strong> Your vault is stored in a local SQLite database. Item contents and metadata are encrypted with AES-256-GCM before they are written.</li>
+            <li><strong>Imported Files:</strong> When you import a CSV export from Apple Passwords, Chrome, Bitwarden or 1Password, or an encrypted <code>.lkvault</code> backup, the file is read and processed on your device only. It is never uploaded. CSV exports from other apps are not encrypted, so we recommend deleting them after import.</li>
+            <li><strong>Application Settings:</strong> Non-sensitive preferences (for example theme, auto-lock timeout, biometric and AutoFill toggles, and the last sync time) are stored locally in your device's secure storage.</li>
+            <li><strong>Purchase Status:</strong> A small record of whether Lukono Pro is active (plan, expiry date) is cached in the device Keychain so Pro features keep working offline. It contains no personal or payment information.</li>
+          </ul>
+        </section>
+
+        <section id="autofill">
+          <h2>3. Password AutoFill (Lukono Pro)</h2>
+          <p>
+            AutoFill lets you fill your saved logins into Safari and other apps through the operating system's password AutoFill feature. It is off by default and only works after you turn it on.
+          </p>
+          <ul>
+            <li><strong>What is stored:</strong> To let the AutoFill extension work without opening the main app, Lukono keeps a copy of your logins (title, website address, username, password, and 2FA secret) in a shared container on your device that only Lukono and its AutoFill extension can access. This copy is encrypted with AES-256-GCM under your vault key.</li>
+            <li><strong>How it is unlocked:</strong> You unlock AutoFill with Face ID, Touch ID, or your Master Password. The key used for biometric unlock is stored in the device Keychain, is restricted to this device, requires biometric authentication, and is never synced or backed up.</li>
+            <li><strong>What the operating system sees:</strong> On iOS, Lukono gives the system's AutoFill list only the website address and username of each login (never passwords or 2FA secrets) so it can suggest the right login. This list stays on your device. The selected password is passed to the app or website you are signing in to only when you choose it.</li>
+            <li><strong>Saving new logins (Android):</strong> On Android, when you allow it, the system can offer to save a login you entered in another app or website into Lukono. The login is encrypted into your vault on the device.</li>
+            <li><strong>Removal:</strong> The AutoFill copy is deleted when you turn AutoFill off, reset your vault, or when Lukono Pro ends.</li>
+          </ul>
+        </section>
+
+        <section id="photos">
+          <h2>4. Camera & Photos (Lukono Pro)</h2>
+          <p>
+            You can add photos of the front and back of payment cards, passports, and ID documents to vault items. Lukono asks for camera or photo library permission only when you choose to add a photo, and you can deny it at any time.
+          </p>
+          <ul>
+            <li>Photos are compressed and stored inside the encrypted vault item; they are not saved to your photo library.</li>
+            <li>Document edge detection and cropping run on your device. Photos are never sent to us or to any analysis service.</li>
+            <li>Temporary unencrypted camera or picker files are erased after the photo is added.</li>
+            <li>Because photos are part of the encrypted item, they are included in your encrypted backups and cloud sync.</li>
+          </ul>
+        </section>
+
+        <section id="cloud-sync">
+          <h2>5. Cloud Sync: iCloud (Lukono Pro)</h2>
+          <p>
+            On iPhone and iPad you can sync your vault through your own iCloud account. This is optional and off until you turn it on.
+          </p>
+          <ul>
+            <li><strong>What is uploaded:</strong> A single file, <code>lukono_icloud_sync.json</code>, stored in Lukono's private iCloud container in your iCloud account. It contains your vault encrypted on your device with AES-256-GCM. Apple and Lukono cannot decrypt it.</li>
+            <li><strong>Who stores it:</strong> The file is stored by Apple under your Apple Account and is subject to <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple's Privacy Policy</a>. We have no access to your iCloud account.</li>
+            <li><strong>No Google account needed:</strong> iCloud sync does not use Google Sign-In.</li>
           </ul>
         </section>
 
         <section id="google-api-policy">
-          <h2>3. Google API Services & Google Drive Sync</h2>
+          <h2>6. Google API Services & Google Drive Sync (Lukono Pro)</h2>
           <p>
-            Lukono provides an optional, user-initiated cloud synchronization feature utilizing <strong>Google Drive</strong>. This feature is completely optional; you may use Lukono in 100% offline mode without ever signing in to Google.
+            Lukono provides an optional, user-initiated cloud synchronization feature using <strong>Google Drive</strong>. This feature is completely optional; you may use Lukono in 100% offline mode without ever signing in to Google. On iPhone and iPad, Google Drive sync is part of Lukono Pro; restoring an existing backup is always free.
           </p>
 
           <p>If you choose to sign in with your Google Account to synchronize your vault, the following conditions strictly apply:</p>
@@ -128,22 +174,22 @@
           <h3>Strict Limitations of our Google Drive Integration:</h3>
           <ol>
             <li>
-              <strong>Isolated AppData Folder Only:</strong> The requested scope allows Lukono to write and read files <em>only</em> within a hidden, dedicated application folder (<code>appDataFolder</code>) named <code>lukono_vault_sync.json</code>.
+              <strong>Isolated AppData Folder Only:</strong> The requested scope allows Lukono to read and write files <em>only</em> within a hidden, dedicated application folder (<code>appDataFolder</code>). Lukono stores a single file there named <code>lukono_vault_sync.json</code>.
             </li>
             <li>
               <strong>NO Access to Personal Files:</strong> Lukono <strong>CANNOT and DOES NOT</strong> access, read, view, list, modify, or delete any of your personal Google Drive documents, spreadsheets, photos, videos, or other files.
             </li>
             <li>
-              <strong>End-to-End Client-Side Encryption:</strong> Before any vault data is uploaded to Google Drive, it is encrypted locally on your device with AES-256-GCM using your master key. Google receives only an encrypted binary payload. Google and Lukono are incapable of decrypting or inspecting your stored vault entries.
+              <strong>End-to-End Client-Side Encryption:</strong> Before any vault data is uploaded to Google Drive, it is encrypted on your device with AES-256-GCM using your master key. Google receives only an encrypted payload. Google and Lukono are incapable of decrypting or inspecting your stored vault entries.
             </li>
             <li>
-              <strong>Authentication Token Handling:</strong> Google OAuth tokens are securely stored locally on your device using <code>flutter_secure_storage</code> (backed by Apple Keychain on iOS/macOS and Android KeyStore with EncryptedSharedPreferences on Android). Tokens are used only to communicate directly with Google's Drive API endpoints.
+              <strong>Authentication Token Handling:</strong> Google sign-in tokens are stored securely on your device using <code>flutter_secure_storage</code> (backed by Apple Keychain on iOS/macOS and Android KeyStore on Android). Tokens are used only to communicate directly with Google's Drive API endpoints.
             </li>
           </ol>
         </section>
 
         <section id="limited-use">
-          <h2>4. Google API Services User Data Policy — Limited Use Disclosure</h2>
+          <h2>7. Google API Services User Data Policy — Limited Use Disclosure</h2>
           <div class="legal-alert legal-alert-success">
             <p>
               <strong>Lukono's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.</strong>
@@ -158,70 +204,90 @@
           </ul>
         </section>
 
+        <section id="purchases">
+          <h2>8. Lukono Pro Purchases</h2>
+          <p>
+            Lukono Pro (monthly or yearly subscription, or a one-time lifetime purchase) is sold through the Apple App Store using Apple's in-app purchase system.
+          </p>
+          <ul>
+            <li><strong>Apple processes payments:</strong> Your purchase, payment method, billing, renewals, cancellations, and refunds are handled entirely by Apple under your Apple Account and <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple's Privacy Policy</a>. We do not receive your payment details, name, or email address.</li>
+            <li><strong>What the app sees:</strong> Apple provides the app on your device with signed transaction information (such as product, purchase date, expiry date, and whether a free trial or Family Sharing applies). Lukono checks this on your device only to turn Pro features on or off. It is not sent to us or to any server we operate.</li>
+            <li><strong>Sales reports:</strong> Like every App Store developer, we can see aggregated, anonymized sales and subscription reports in App Store Connect provided by Apple. These reports do not identify you.</li>
+          </ul>
+        </section>
+
         <section id="data-storage">
-          <h2>5. Cryptographic Storage & Key Derivation Specifications</h2>
+          <h2>9. Cryptographic Storage & Key Derivation Specifications</h2>
           <p>Lukono employs defense-in-depth cryptographic standards to protect your sensitive data:</p>
           <ul>
-            <li><strong>Key Derivation:</strong> PBKDF2-HMAC-SHA256 with 100,000 rounds and a cryptographically secure 256-bit random salt.</li>
-            <li><strong>Symmetric Encryption:</strong> AES-256-GCM (Galois/Counter Mode) authenticated encryption, providing both confidentiality and cryptographic integrity verification.</li>
-            <li><strong>Entropy:</strong> Hardware random number generator (<code>Random.secure()</code>) for Initialization Vectors (IVs) and salt generation.</li>
-            <li><strong>Recovery Key:</strong> A 24-character alphanumeric recovery key formatted into 4-character blocks, allowing offline restoration should you forget your password.</li>
+            <li><strong>Key Derivation:</strong> PBKDF2-HMAC-SHA256 with 100,000 iterations and a cryptographically secure 256-bit random salt.</li>
+            <li><strong>Symmetric Encryption:</strong> AES-256-GCM (Galois/Counter Mode) authenticated encryption, providing both confidentiality and integrity verification.</li>
+            <li><strong>Randomness:</strong> A cryptographically secure random number generator (<code>Random.secure()</code>) for initialization vectors (IVs) and salts.</li>
+            <li><strong>No Recovery Backdoor:</strong> There is no master password reset or recovery key. If you forget your Master Password, your vault cannot be decrypted by anyone, including us. You can reset the vault on your device and start again; a backup can be restored only with the Master Password it was created with.</li>
           </ul>
         </section>
 
         <section id="data-deletion">
-          <h2>6. Data Deletion, Retention, and Access Revocation</h2>
-          <p>You have full autonomy over your data at all times:</p>
+          <h2>10. Data Deletion, Retention, and Access Revocation</h2>
+          <p>We do not hold any of your data, so deletion is entirely in your hands:</p>
 
           <h3>A. Deleting Local Vault Data</h3>
           <p>
-            You can delete your entire local vault, encryption keys, and preferences at any time by selecting <strong>"Reset Vault"</strong> within the Lukono Settings screen, or by uninstalling the application from your device.
+            Delete your entire local vault, encryption keys, AutoFill copy, and preferences at any time with <strong>Settings &gt; Reset &amp; Erase Vault</strong>, or from the lock screen with <strong>"Forgot Master Password? Reset Vault"</strong>, or by uninstalling the application.
           </p>
 
-          <h3>B. Deleting Google Drive Cloud Backup</h3>
-          <p>You can remove your encrypted cloud backup through either of the following methods:</p>
+          <h3>B. Deleting the Google Drive Cloud Backup</h3>
+          <p>
+            Tapping <strong>Disconnect</strong> in Lukono's Sync &amp; Backup Center signs you out of Google and stops syncing, but leaves the encrypted backup in your Google Drive. To delete it:
+          </p>
           <ol>
-            <li><strong>Within Lukono:</strong> Navigate to <code>Settings &gt; Sync Center</code> and select <strong>"Disconnect &amp; Delete Cloud Backup"</strong>. This calls the Google Drive API to immediately delete <code>lukono_vault_sync.json</code>.</li>
-            <li><strong>Via Google Account Settings:</strong>
-              <ul>
-                <li>Visit your Google Account settings at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">myaccount.google.com/permissions</a>.</li>
-                <li>Find <strong>Lukono</strong> in the list of third-party apps with account access and click <strong>"Delete all connections" / "Remove Access"</strong>.</li>
-                <li>To delete hidden data directly from Google Drive: Open Google Drive on the web &gt; Click the Gear icon (Settings) &gt; <strong>Settings</strong> &gt; <strong>Manage Apps</strong> &gt; Find <strong>Lukono</strong> &gt; Click <strong>Options</strong> &gt; <strong>Delete hidden app data</strong>.</li>
-              </ul>
-            </li>
+            <li>Open <a href="https://drive.google.com" target="_blank" rel="noopener noreferrer">Google Drive</a> on the web &gt; click the Gear icon &gt; <strong>Settings</strong> &gt; <strong>Manage Apps</strong> &gt; find <strong>Lukono</strong> &gt; <strong>Options</strong> &gt; <strong>Delete hidden app data</strong>.</li>
+            <li>To revoke Lukono's access to your Google Account, visit <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">myaccount.google.com/permissions</a>, select <strong>Lukono</strong>, and choose <strong>Delete all connections</strong> / <strong>Remove access</strong>.</li>
           </ol>
+
+          <h3>C. Deleting the iCloud Cloud Backup</h3>
+          <p>
+            On your iPhone or iPad, open <strong>Settings &gt; [your name] &gt; iCloud &gt; Manage Account Storage</strong> (or <strong>Storage</strong>), select <strong>Lukono</strong>, and choose <strong>Delete Data from iCloud</strong>.
+          </p>
+
+          <h3>D. Subscription and Purchase Records</h3>
+          <p>
+            Cancel a subscription in <strong>Settings &gt; [your name] &gt; Subscriptions</strong> on your device. Purchase records are kept by Apple under its own policies; contact Apple to request their deletion.
+          </p>
         </section>
 
         <section id="third-parties">
-          <h2>7. Third-Party Services & SDKs</h2>
-          <p>Lukono minimizes external dependencies. The app interacts with the following services:</p>
+          <h2>11. Third-Party Services & SDKs</h2>
+          <p>Lukono minimizes external dependencies. The app interacts only with the following services, and only when you use the related feature:</p>
           <ul>
-            <li><strong>Google Sign-In & Google Drive APIs:</strong> Used strictly for optional user authentication and encrypted backup storage in the AppData folder.</li>
-            <li><strong>Operating System Hardware Keystores:</strong> Apple Keychain (iOS/macOS) and Android KeyStore (Android) for hardware-backed token security.</li>
+            <li><strong>Apple App Store (StoreKit):</strong> To sell Lukono Pro and confirm your purchases.</li>
+            <li><strong>Apple iCloud:</strong> For optional encrypted iCloud sync.</li>
+            <li><strong>Google Sign-In & Google Drive APIs:</strong> For optional Google sign-in and encrypted backup storage in the AppData folder.</li>
+            <li><strong>Operating System Security & AutoFill:</strong> Apple Keychain, Face ID / Touch ID, and Password AutoFill on iOS; Android KeyStore, BiometricPrompt, and the Autofill framework on Android.</li>
           </ul>
-          <p>We do not integrate any third-party advertising SDKs, behavioral analytics platforms, or social trackers.</p>
+          <p>We do not integrate any third-party advertising SDKs, analytics platforms, crash reporters, or social trackers.</p>
         </section>
 
         <section id="children">
-          <h2>8. Children's Privacy (COPPA Compliance)</h2>
+          <h2>12. Children's Privacy (COPPA Compliance)</h2>
           <p>
             Lukono is not directed to individuals under the age of 13. We do not knowingly collect personal information from children under 13. If you become aware that a child has provided us with personal information, please contact us immediately, and we will take steps to remove such information.
           </p>
         </section>
 
         <section id="user-rights">
-          <h2>9. Your Rights (GDPR & CCPA Compliance)</h2>
-          <p>Depending on your jurisdiction (such as the European Economic Area, United Kingdom, or California), you hold certain privacy rights regarding your personal information:</p>
+          <h2>13. Your Rights (GDPR & CCPA Compliance)</h2>
+          <p>Depending on your jurisdiction (such as the European Economic Area, United Kingdom, India, or California), you hold certain privacy rights regarding your personal information:</p>
           <ul>
-            <li><strong>Right of Access & Portability:</strong> You can export your unencrypted or encrypted vault entries at any time directly through the app via standard JSON export.</li>
-            <li><strong>Right of Erasure ("Right to Be Forgotten"):</strong> Because we do not store your data on centralized servers, you can erase all data instantly by clearing the app data or uninstalling the app.</li>
-            <li><strong>Right to Withdraw Consent:</strong> You may disconnect Google Drive sync at any time in the app settings.</li>
-            <li><strong>Non-Discrimination:</strong> We do not sell your personal data. You will never receive discriminatory treatment for exercising your privacy rights.</li>
+            <li><strong>Right of Access & Portability:</strong> Your data stays on your device and in your own cloud accounts. You can export your vault at any time as an encrypted <code>.lkvault</code> backup file from the Sync &amp; Backup Center.</li>
+            <li><strong>Right of Erasure ("Right to Be Forgotten"):</strong> Because we do not store your data on any server, you can erase all of it yourself as described in <a href="#data-deletion">Section 10</a>.</li>
+            <li><strong>Right to Withdraw Consent:</strong> You may turn off AutoFill, iCloud sync, or Google Drive sync, and revoke camera or photo permissions, at any time.</li>
+            <li><strong>Non-Discrimination:</strong> We do not sell or share your personal data. You will never receive discriminatory treatment for exercising your privacy rights.</li>
           </ul>
         </section>
 
         <section id="contact">
-          <h2>10. Contact Information & Policy Updates</h2>
+          <h2>14. Contact Information & Policy Updates</h2>
           <p>
             We may update this Privacy Policy from time to time to reflect changes in our legal obligations or application updates. Any updates will be posted to this page with an updated "Effective Date."
           </p>
@@ -234,6 +300,7 @@
               <strong>Application Name:</strong> Lukono<br>
               <strong>Package ID:</strong> <code>com.shouvikpradhan.lukono</code><br>
               <strong>Email:</strong> <a href="mailto:shouvikpradhan126@gmail.com">shouvikpradhan126@gmail.com</a><br>
+              <strong>App Store:</strong> <a href="https://apps.apple.com/us/app/lukono-password-manager-2fa/id6831678055" target="_blank" rel="noopener noreferrer">Lukono on the App Store</a><br>
               <strong>Website:</strong> <a href="index.html">Lukono Home</a>
             </p>
           </div>
@@ -261,8 +328,9 @@
           <ul class="footer-links">
             <li><a href="index.html#features">Features</a></li>
             <li><a href="index.html#security">Security Architecture</a></li>
-            <li><a href="index.html#drive-sync">Cloud Backup</a></li>
-            <li><a href="index.html#generator">Password Tool</a></li>
+            <li><a href="index.html#drive-sync">Cloud Sync</a></li>
+            <li><a href="index.html#pricing">Pricing</a></li>
+            <li><a href="https://apps.apple.com/us/app/lukono-password-manager-2fa/id6831678055" target="_blank" rel="noopener noreferrer">Lukono on the App Store</a></li>
           </ul>
         </div>
 

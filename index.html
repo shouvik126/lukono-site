@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lukono | Zero-Knowledge Password & Digital Identity Vault</title>
-  <meta name="description" content="Lukono is a modern, zero-knowledge password and 2FA vault. Encrypted locally with AES-256-GCM and synced privately via your own Google Drive AppData folder. No central servers. Complete autonomy.">
-  <meta name="keywords" content="password manager, zero knowledge, AES-256, 2FA authenticator, Google Drive sync, private vault, Lukono">
+  <title>Lukono | Zero-Knowledge Password Manager, AutoFill & 2FA</title>
+  <meta name="description" content="Lukono is a zero-knowledge password manager and 2FA authenticator. Encrypted on your device with AES-256-GCM, with AutoFill in Safari and apps and private sync through your own iCloud or Google Drive. No accounts, no servers, no tracking.">
+  <meta name="keywords" content="password manager, autofill, zero knowledge, AES-256, 2FA authenticator, iCloud sync, Google Drive sync, private vault, Lukono">
   <meta name="author" content="Shouvik Pradhan">
 
   <!-- Favicon -->
@@ -14,7 +14,7 @@
 
   <!-- Open Graph / Social Meta -->
   <meta property="og:title" content="Lukono — Zero-Knowledge Password & Identity Vault">
-  <meta property="og:description" content="Fortified client-side encrypted password manager. Private Google Drive AppData sync. Zero server honeypots.">
+  <meta property="og:description" content="Client-side encrypted password manager with AutoFill and a built-in 2FA authenticator. Private iCloud and Google Drive sync. Zero server honeypots.">
   <meta property="og:image" content="assets/lukono_logo.png">
   <meta property="og:type" content="website">
 
@@ -43,6 +43,7 @@
           <li class="nav-item"><a href="#features">Features</a></li>
           <li class="nav-item"><a href="#security">Architecture</a></li>
           <li class="nav-item"><a href="#drive-sync">Cloud Sync</a></li>
+          <li class="nav-item"><a href="#pricing">Pricing</a></li>
           <li class="nav-item"><a href="#generator">Password Tool</a></li>
           <li class="nav-item"><a href="#faq">FAQ</a></li>
           <li class="nav-item"><a href="privacy.html">Privacy</a></li>
@@ -51,7 +52,7 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="#download" class="btn btn-primary" id="headerCtaBtn">Get Lukono</a>
+        <a href="https://apps.apple.com/us/app/lukono-password-manager-2fa/id6831678055" class="btn btn-primary" id="headerCtaBtn" target="_blank" rel="noopener noreferrer">Get Lukono</a>
         <button class="mobile-toggle" aria-label="Toggle Navigation menu">☰</button>
       </div>
     </div>
@@ -77,7 +78,7 @@
 
         <!-- Subtitle -->
         <p class="hero-subtitle">
-          Lukono is an offline-first, client-side encrypted password and 2FA vault. Your credentials and identities are locked with military-grade AES-256-GCM. We operate zero central databases — eliminating the central honeypot risk once and for all.
+          Lukono is an offline-first, client-side encrypted password manager and 2FA authenticator. Your credentials are locked with AES-256-GCM on your device, filled into Safari and apps with Face ID, and synced only through your own iCloud or Google Drive. We operate zero central databases — eliminating the central honeypot risk once and for all.
         </p>
 
         <!-- CTA Buttons -->
@@ -92,12 +93,12 @@
             </div>
           </a>
 
-          <a href="#download-info" class="download-badge-btn" id="appStoreBadge">
+          <a href="https://apps.apple.com/us/app/lukono-password-manager-2fa/id6831678055" class="download-badge-btn" id="appStoreBadge" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24">
               <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.61-.75 1.04-1.8 0.92-2.85-.9.04-2.02.6-2.66 1.34-.56.64-1.05 1.71-.92 2.74 1.02.08 2.05-.48 2.66-1.23z"/>
             </svg>
             <div>
-              <span class="badge-sub">Available for iOS</span>
+              <span class="badge-sub">Download on the</span>
               <span class="badge-title">App Store</span>
             </div>
           </a>
@@ -170,16 +171,16 @@
                 <span style="font-size: 0.8rem; color: var(--success); font-family: var(--font-mono);">Encrypted</span>
               </div>
 
-              <!-- Item 4: Emergency Recovery Key -->
+              <!-- Item 4: Passport with encrypted photos -->
               <div class="vault-item-mock">
                 <div class="item-left">
-                  <div class="item-icon-box">🔑</div>
+                  <div class="item-icon-box">🪪</div>
                   <div class="item-info">
-                    <div class="item-name">Offline Emergency Key</div>
-                    <div class="item-detail">X9K4-7MB2-P3ZQ-8VWT</div>
+                    <div class="item-name">Passport</div>
+                    <div class="item-detail">Front &amp; back photos &bull; Exp 03/31</div>
                   </div>
                 </div>
-                <span style="font-size: 0.75rem; color: var(--accent); background: rgba(234, 88, 12, 0.1); padding: 4px 8px; border-radius: 4px; font-weight: 600;">24-Char Salt</span>
+                <span style="font-size: 0.75rem; color: var(--accent); background: rgba(234, 88, 12, 0.1); padding: 4px 8px; border-radius: 4px; font-weight: 600;">Encrypted Photos</span>
               </div>
             </div>
           </div>
@@ -258,11 +259,11 @@
           <!-- Card 3 -->
           <div class="feature-card">
             <div class="feature-icon-wrapper">☁️</div>
-            <h3 class="feature-title">Private Google Drive Sync</h3>
+            <h3 class="feature-title">Private iCloud &amp; Google Drive Sync</h3>
             <p class="feature-text">
-              Sync across your devices safely using Google Drive's isolated AppData sandbox. We never see your files, and Lukono cannot access any of your personal drive documents.
+              Keep your encrypted vault in sync through your own iCloud account or Google Drive's isolated AppData sandbox. Data is encrypted before it leaves your device, and Lukono cannot access any of your personal files.
             </p>
-            <span class="feature-tech-badge">drive.appdata OAuth Scope</span>
+            <span class="feature-tech-badge">Lukono Pro &bull; drive.appdata Scope</span>
           </div>
 
           <!-- Card 4 -->
@@ -287,12 +288,42 @@
 
           <!-- Card 6 -->
           <div class="feature-card">
-            <div class="feature-icon-wrapper">🛟</div>
-            <h3 class="feature-title">Emergency Recovery Key</h3>
+            <div class="feature-icon-wrapper">🔐</div>
+            <h3 class="feature-title">AutoFill in Safari &amp; Apps</h3>
             <p class="feature-text">
-              Receive a cryptographically derived 24-character emergency key during setup. Restore your vault offline if you ever forget your master password without any cloud backdoor.
+              Fill usernames, passwords and 2FA codes into Safari and apps with Face ID instead of copying and pasting. The AutoFill copy stays encrypted on your device and unlocks only with Face ID, Touch ID or your master password.
             </p>
-            <span class="feature-tech-badge">24-Character Alphanumeric Salt</span>
+            <span class="feature-tech-badge">Lukono Pro &bull; iOS Password AutoFill</span>
+          </div>
+
+          <!-- Card 7 -->
+          <div class="feature-card">
+            <div class="feature-icon-wrapper">🪪</div>
+            <h3 class="feature-title">Card &amp; ID Photos</h3>
+            <p class="feature-text">
+              Scan the front and back of payment cards, passports and IDs. Photos are stored inside your encrypted vault items, never in your photo library, and temporary camera files are erased.
+            </p>
+            <span class="feature-tech-badge">Lukono Pro &bull; Encrypted With Your Vault</span>
+          </div>
+
+          <!-- Card 8 -->
+          <div class="feature-card">
+            <div class="feature-icon-wrapper">📥</div>
+            <h3 class="feature-title">Import in Seconds</h3>
+            <p class="feature-text">
+              Move over from Apple Passwords, Chrome, Bitwarden or 1Password by importing their CSV export. The file is read on your device and never uploaded anywhere.
+            </p>
+            <span class="feature-tech-badge">Free &bull; On-Device CSV Import</span>
+          </div>
+
+          <!-- Card 9 -->
+          <div class="feature-card">
+            <div class="feature-icon-wrapper">💾</div>
+            <h3 class="feature-title">Encrypted File Backups</h3>
+            <p class="feature-text">
+              Export your whole vault as an encrypted .lkvault file and keep it wherever you like. Lukono reminds you to back up once your vault grows, so you never lose it.
+            </p>
+            <span class="feature-tech-badge">Free &bull; .lkvault Export &amp; Import</span>
           </div>
         </div>
 
@@ -305,13 +336,13 @@
               </svg>
             </div>
             <div>
-              <h3 style="font-size: 1.35rem; margin-bottom: 2px;">Transparent Google Cloud Drive Sync</h3>
-              <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0;">How Lukono uses Google APIs strictly to your benefit</p>
+              <h3 style="font-size: 1.35rem; margin-bottom: 2px;">Transparent iCloud &amp; Google Drive Sync</h3>
+              <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0;">How Lukono uses your own cloud strictly to your benefit</p>
             </div>
           </div>
 
           <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6;">
-            When you turn on cloud sync in Lukono, we use Google's official Drive API to safeguard your backups in your personal Google account. Here is exactly what happens under the hood:
+            Cloud sync is optional and part of Lukono Pro. You choose where your encrypted vault lives: your own iCloud account (Lukono's private iCloud container) or your own Google Drive, through Google's official Drive API. Here is exactly what happens under the hood:
           </p>
 
           <div class="scope-pill">
@@ -329,7 +360,11 @@
             </li>
             <li class="gdrive-point">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span><strong>Client-Side Encrypted:</strong> Vault data is encrypted locally with AES-256-GCM <em>before</em> upload. Neither Google nor Lukono can decrypt it.</span>
+              <span><strong>Client-Side Encrypted:</strong> Vault data is encrypted locally with AES-256-GCM <em>before</em> upload. Neither Apple, Google nor Lukono can decrypt it.</span>
+            </li>
+            <li class="gdrive-point">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>iCloud Stays in Your Apple Account:</strong> With iCloud sync, Lukono writes only <code>lukono_icloud_sync.json</code> to its own private iCloud container. No Google sign-in is needed.</span>
             </li>
             <li class="gdrive-point">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
@@ -380,7 +415,7 @@
               </tr>
               <tr>
                 <td><strong>Cloud Storage Provider</strong></td>
-                <td class="highlight"><span class="check-icon">&#10003;</span> Your personal Google Drive AppData sandbox</td>
+                <td class="highlight"><span class="check-icon">&#10003;</span> Your own iCloud or Google Drive AppData sandbox</td>
                 <td>Third-party company servers (AWS/Azure/Internal)</td>
               </tr>
               <tr>
@@ -390,7 +425,7 @@
               </tr>
               <tr>
                 <td><strong>TOTP 2FA Authenticator</strong></td>
-                <td class="highlight"><span class="check-icon">&#10003;</span> Built-in natively inside the vault</td>
+                <td class="highlight"><span class="check-icon">&#10003;</span> Built in and free, inside the vault</td>
                 <td>Requires paid subscription or separate app</td>
               </tr>
               <tr>
@@ -398,9 +433,77 @@
                 <td class="highlight"><span class="check-icon">&#10003;</span> Strictly prohibited (Google Limited Use)</td>
                 <td>Tracking analytics, cross-app profiling</td>
               </tr>
+              <tr>
+                <td><strong>Account Required</strong></td>
+                <td class="highlight"><span class="check-icon">&#10003;</span> None. Purchases go through your Apple ID</td>
+                <td>Email sign-up and a vendor account</td>
+              </tr>
             </tbody>
           </table>
         </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Pricing: Free vs Lukono Pro
+         ========================================================================== -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Simple, Honest Pricing</span>
+          <h2 class="section-title">Free forever. Pro when you want more.</h2>
+          <p class="section-desc">
+            Everything you need to store and protect your passwords is free, with no item limits. Lukono Pro adds AutoFill, cloud sync and document photos.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Free -->
+          <div class="pricing-card">
+            <div class="pricing-plan-name">Free</div>
+            <div class="pricing-price">$0 <span>forever</span></div>
+            <ul class="pricing-features">
+              <li>Unlimited passwords, cards, notes and identities</li>
+              <li>Built-in 2FA authenticator (TOTP codes)</li>
+              <li>Password &amp; passphrase generator</li>
+              <li>Security audit for weak and reused passwords</li>
+              <li>Face ID / Touch ID unlock and auto-lock</li>
+              <li>Encrypted .lkvault file backups</li>
+              <li>Import from Apple Passwords, Chrome, Bitwarden &amp; 1Password</li>
+            </ul>
+            <a href="https://apps.apple.com/us/app/lukono-password-manager-2fa/id6831678055" class="btn btn-secondary pricing-cta" target="_blank" rel="noopener noreferrer">Download Free</a>
+          </div>
+
+          <!-- Pro -->
+          <div class="pricing-card pricing-card-pro">
+            <div class="pricing-plan-name">Lukono Pro <span class="pricing-tag">7 days free</span></div>
+            <div class="pricing-options">
+              <div class="pricing-option pricing-option-best">
+                <span>Yearly <em>Best value</em></span>
+                <strong>$6.99<span>/year</span></strong>
+              </div>
+              <div class="pricing-option">
+                <span>Monthly</span>
+                <strong>$0.99<span>/month</span></strong>
+              </div>
+              <div class="pricing-option">
+                <span>Lifetime</span>
+                <strong>$29.99<span> once</span></strong>
+              </div>
+            </div>
+            <ul class="pricing-features">
+              <li><strong>Everything in Free</strong>, plus:</li>
+              <li>AutoFill passwords and 2FA codes in Safari &amp; apps</li>
+              <li>iCloud &amp; Google Drive sync across your devices</li>
+              <li>Encrypted card, passport &amp; ID photos</li>
+            </ul>
+            <a href="https://apps.apple.com/us/app/lukono-password-manager-2fa/id6831678055" class="btn btn-primary pricing-cta" target="_blank" rel="noopener noreferrer">Try Lukono Pro Free</a>
+          </div>
+        </div>
+
+        <p class="pricing-note">
+          Prices shown in USD; your local price is shown in the App Store before you buy. The 7-day free trial applies to the yearly plan for new subscribers. Payment is charged to your Apple ID; subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period, and can be managed or cancelled in your App Store account settings. See our <a href="terms.html#subscriptions">Terms of Service</a>.
+        </p>
       </div>
     </section>
 
@@ -491,7 +594,7 @@
             </button>
             <div class="faq-answer">
               <p>
-                Because Lukono employs strict Zero-Knowledge encryption, there is no master password reset on any server. However, during initial setup, you are provided with a <strong>24-character Emergency Recovery Key</strong>. If you wrote down or printed this key, you can restore your vault offline at any time. If you lose both your master password and your recovery key, your encrypted data cannot be recovered.
+                Because Lukono uses strict zero-knowledge encryption, nobody can reset or recover your master password — not us, not Apple, not Google. If you forget it, you can choose <strong>"Forgot Master Password? Reset Vault"</strong> on the lock screen, which erases the vault on that device so you can start fresh. A backup (file, iCloud or Google Drive) can be restored only with the master password it was created with. Please keep your master password somewhere safe.
               </p>
             </div>
           </div>
@@ -530,7 +633,7 @@
             </button>
             <div class="faq-answer">
               <p>
-                <strong>Yes!</strong> Lukono is built offline-first. You are never forced to sign in with Google or connect to any network. All passwords, cards, notes, and TOTP 2FA codes function 100% locally.
+                <strong>Yes!</strong> Lukono is built offline-first. There is no Lukono account, and you are never forced to sign in with Google or connect to any network. All passwords, cards, notes, and TOTP 2FA codes work 100% locally.
               </p>
             </div>
           </div>
@@ -538,12 +641,64 @@
           <!-- Item 5 -->
           <div class="faq-item">
             <button class="faq-question">
-              <span>How do I delete my vault and remote cloud data?</span>
+              <span>What is free, and what does Lukono Pro add?</span>
               <span class="faq-icon">&#9662;</span>
             </button>
             <div class="faq-answer">
               <p>
-                You can delete your local vault at any time via <code>Settings &gt; Reset Vault</code>. To delete your cloud backup, select <strong>"Delete Cloud Backup"</strong> in the in-app Sync Center, or visit <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">myaccount.google.com/permissions</a> to disconnect Lukono immediately.
+                Free includes unlimited items, the 2FA authenticator, password generator, security audit, biometric unlock, encrypted file backups and imports. <strong>Lukono Pro</strong> adds AutoFill in Safari and apps, iCloud and Google Drive sync, and encrypted card and ID photos. Pro is available monthly ($0.99), yearly ($6.99, with a 7-day free trial) or as a one-time lifetime purchase ($29.99), bought through the App Store. Restoring an existing cloud backup is always free.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 6 -->
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>How do I cancel, restore or get a refund for Lukono Pro?</span>
+              <span class="faq-icon">&#9662;</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Purchases are handled entirely by Apple. Cancel anytime in <strong>iPhone Settings &gt; [your name] &gt; Subscriptions</strong>, or from <strong>Settings &gt; Lukono Pro &gt; Manage Subscription</strong> in the app. Cancel at least 24 hours before the trial or current period ends to avoid being charged. On a new device, tap <strong>Restore Purchases</strong>. Refunds are requested from Apple at <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener noreferrer">reportaproblem.apple.com</a>. If Pro ends, your vault and everything in it stays yours; only the Pro features pause.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 7 -->
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>How does AutoFill keep my passwords safe?</span>
+              <span class="faq-icon">&#9662;</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                When you turn on AutoFill, Lukono keeps a copy of your logins (title, website, username, password and 2FA secret) on your device, encrypted with AES-256-GCM under your vault key, so the AutoFill extension can read it. To fill, you unlock it with Face ID, Touch ID or your master password; the biometric key is stored in the device Keychain for this device only and is never synced. Turning AutoFill off, resetting the vault, or Pro ending deletes the copy.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 8 -->
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Can I import from my current password manager?</span>
+              <span class="faq-icon">&#9662;</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Yes, for free. Export a CSV from Apple Passwords, Chrome, Bitwarden or 1Password and import it in Lukono's Sync &amp; Backup Center. The file is processed on your device and never uploaded. Delete the CSV afterwards, because it is not encrypted.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 9 -->
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>How do I delete my vault and cloud backups?</span>
+              <span class="faq-icon">&#9662;</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Erase the vault on your device in <code>Settings &gt; Reset &amp; Erase Vault</code>, or by uninstalling Lukono. Disconnecting Google Drive in the app stops syncing but leaves the encrypted backup in place; to delete it, open Google Drive on the web &gt; Settings &gt; <strong>Manage Apps</strong> &gt; Lukono &gt; <strong>Delete hidden app data</strong>, and remove access at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">myaccount.google.com/permissions</a>. For iCloud, go to <strong>iPhone Settings &gt; [your name] &gt; iCloud &gt; Manage Account Storage &gt; Lukono &gt; Delete</strong>. See the <a href="privacy.html#data-deletion">full deletion guide</a>.
               </p>
             </div>
           </div>
@@ -559,12 +714,13 @@
         <div class="cta-banner">
           <h2 class="cta-title">Take absolute control of your digital identity.</h2>
           <p class="cta-desc">
-            Download Lukono today. Zero servers. Zero tracking. Zero subscription locks. Pure, uncompromised security in your hands.
+            Download Lukono today. Zero servers. Zero tracking. Zero accounts. A free vault with no item limits, and Lukono Pro whenever you want AutoFill and sync.
           </p>
           <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+            <a href="https://apps.apple.com/us/app/lukono-password-manager-2fa/id6831678055" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
             <a href="privacy.html" class="btn btn-secondary">Review Privacy Policy</a>
             <a href="terms.html" class="btn btn-secondary">Review Terms of Service</a>
-            <a href="mailto:shouvikpradhan126@gmail.com" class="btn btn-primary">Contact Developer</a>
+            <a href="mailto:shouvikpradhan126@gmail.com" class="btn btn-secondary">Contact Developer</a>
           </div>
         </div>
       </div>
@@ -592,8 +748,10 @@
           <ul class="footer-links">
             <li><a href="#features">Features</a></li>
             <li><a href="#security">Security Architecture</a></li>
-            <li><a href="#drive-sync">Cloud Backup</a></li>
+            <li><a href="#drive-sync">Cloud Sync</a></li>
+            <li><a href="#pricing">Pricing</a></li>
             <li><a href="#generator">Password Tool</a></li>
+            <li><a href="https://apps.apple.com/us/app/lukono-password-manager-2fa/id6831678055" target="_blank" rel="noopener noreferrer">Lukono on the App Store</a></li>
           </ul>
         </div>
 

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Terms of Service | Lukono - Zero-Knowledge Password Vault</title>
-  <meta name="description" content="Terms of Service for Lukono Password Vault. Learn about user responsibilities, zero-knowledge architecture, and service terms.">
+  <meta name="description" content="Terms of Service for Lukono Password Vault, including Lukono Pro subscriptions, free trials, AutoFill, cloud sync, user responsibilities and the zero-knowledge model.">
   <meta name="author" content="Shouvik Pradhan">
 
   <!-- Favicon -->
@@ -33,7 +33,7 @@
           <li class="nav-item"><a href="index.html#features">Features</a></li>
           <li class="nav-item"><a href="index.html#security">Security</a></li>
           <li class="nav-item"><a href="index.html#drive-sync">Cloud Sync</a></li>
-          <li class="nav-item"><a href="index.html#generator">Generator</a></li>
+          <li class="nav-item"><a href="index.html#pricing">Pricing</a></li>
           <li class="nav-item"><a href="privacy.html">Privacy Policy</a></li>
           <li class="nav-item"><a href="terms.html" class="active">Terms of Service</a></li>
         </ul>
@@ -52,7 +52,7 @@
       <span class="section-tag">Legal Agreement</span>
       <h1 class="section-title">Terms of Service</h1>
       <div class="legal-header-meta">
-        <span><strong>Effective Date:</strong> October 18, 2026</span>
+        <span><strong>Effective Date:</strong> November 27, 2026</span>
         <span><strong>Application:</strong> Lukono (<code>com.shouvikpradhan.lukono</code>)</span>
         <span><strong>Developer:</strong> Shouvik Pradhan</span>
       </div>
@@ -69,13 +69,16 @@
           <li><a href="#acceptance">1. Acceptance of Terms</a></li>
           <li><a href="#zero-knowledge">2. Zero-Knowledge & Master Password</a></li>
           <li><a href="#services">3. Description of Services</a></li>
-          <li><a href="#acceptable-use">4. Acceptable Use Policy</a></li>
-          <li><a href="#cloud-backup">5. Cloud Backup & Google Drive</a></li>
-          <li><a href="#intellectual-property">6. Intellectual Property</a></li>
-          <li><a href="#disclaimer">7. Disclaimer of Warranties</a></li>
-          <li><a href="#liability">8. Limitation of Liability</a></li>
-          <li><a href="#termination">9. Termination & Account Deletion</a></li>
-          <li><a href="#governing-law">10. Governing Law & Contact</a></li>
+          <li><a href="#subscriptions">4. Lukono Pro Subscriptions & Purchases</a></li>
+          <li><a href="#acceptable-use">5. Acceptable Use Policy</a></li>
+          <li><a href="#cloud-backup">6. Cloud Sync & Backups</a></li>
+          <li><a href="#autofill">7. Password AutoFill</a></li>
+          <li><a href="#intellectual-property">8. Intellectual Property</a></li>
+          <li><a href="#third-party-terms">9. Apple & Third-Party Terms</a></li>
+          <li><a href="#disclaimer">10. Disclaimer of Warranties</a></li>
+          <li><a href="#liability">11. Limitation of Liability</a></li>
+          <li><a href="#termination">12. Termination & Data Deletion</a></li>
+          <li><a href="#governing-law">13. Changes, Governing Law & Contact</a></li>
         </ul>
       </aside>
 
@@ -87,99 +90,146 @@
             Please read these Terms of Service ("Terms") carefully before downloading, installing, or using <strong>Lukono</strong> ("the Application" or "Service"), created and maintained by <strong>Shouvik Pradhan</strong> ("Developer," "we," or "us").
           </p>
           <p>
-            By downloading, installing, accessing, or using Lukono, you agree to be bound by these Terms and our <a href="privacy.html">Privacy Policy</a>. If you do not agree to these Terms, do not install, copy, or use the Application.
+            By downloading, installing, accessing, or using Lukono, you agree to be bound by these Terms and our <a href="privacy.html">Privacy Policy</a>. If you obtained Lukono from the Apple App Store, your use is also governed by Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Licensed Application End User License Agreement</a> ("Standard EULA"); these Terms add to it, and the Standard EULA prevails if the two conflict. If you do not agree, do not install, copy, or use the Application.
           </p>
         </section>
 
         <section id="zero-knowledge">
           <h2>2. Zero-Knowledge Model & Master Password Responsibility</h2>
-          
+
           <div class="legal-alert">
             <h3 style="margin-top:0; color: var(--accent);">CRITICAL SECURITY & DATA LOSS NOTICE:</h3>
             <p>
-              Lukono operates strictly on a <strong>Zero-Knowledge Cryptographic Model</strong>. Your vault encryption key is derived exclusively on your physical device from your Master Password using PBKDF2-HMAC-SHA256. 
+              Lukono operates strictly on a <strong>Zero-Knowledge Cryptographic Model</strong>. Your vault encryption key is derived exclusively on your device from your Master Password using PBKDF2-HMAC-SHA256.
             </p>
             <p>
-              <strong>WE DO NOT STORE, TRANSMIT, OR HAVE ACCESS TO YOUR MASTER PASSWORD OR EMERGENCY RECOVERY KEY.</strong>
+              <strong>WE DO NOT STORE, TRANSMIT, OR HAVE ACCESS TO YOUR MASTER PASSWORD.</strong>
             </p>
             <p style="margin-bottom:0;">
-              There is <strong>no "Forgot Password" or recovery backdoor</strong>. If you lose or forget both your Master Password and your 24-character Emergency Recovery Key, your encrypted data cannot be decrypted by us, by Google, or by any third party, resulting in irreversible loss of your vault records.
+              There is <strong>no "Forgot Password" recovery, recovery key, or backdoor</strong>. If you forget your Master Password, your encrypted vault and any backups made with it cannot be decrypted by us, by Apple, by Google, or by any third party, resulting in irreversible loss of your vault records. Resetting the vault erases it from your device.
             </p>
           </div>
 
           <p>As a user of Lukono, you acknowledge and agree that:</p>
           <ul>
-            <li>You are solely responsible for creating a strong Master Password and keeping it confidential.</li>
-            <li>You are solely responsible for printing or securely writing down your 24-character Emergency Recovery Key provided during initial vault setup.</li>
-            <li>We bear no responsibility or liability for lost, locked, or inaccessible vault data resulting from forgotten passwords or lost recovery keys.</li>
+            <li>You are solely responsible for creating a strong Master Password, remembering it, and keeping it confidential.</li>
+            <li>You are solely responsible for keeping your own backups (encrypted file, iCloud, or Google Drive) and for the security of the device, Apple Account, and Google Account you use with Lukono.</li>
+            <li>We bear no responsibility or liability for lost, locked, or inaccessible vault data resulting from a forgotten Master Password, a reset vault, or missing backups.</li>
           </ul>
         </section>
 
         <section id="services">
           <h2>3. Description of Services</h2>
           <p>
-            Lukono is an offline-first, client-side encrypted password and digital credentials manager. Features include:
+            Lukono is an offline-first, client-side encrypted password and digital credentials manager. There is no Lukono account and no Lukono server.
+          </p>
+          <h3>Free features</h3>
+          <ul>
+            <li>Locally encrypted vault storage for logins, secure notes, payment cards, and identities, with no item limit.</li>
+            <li>Integrated Time-Based One-Time Password (TOTP / 2FA) authenticator.</li>
+            <li>Cryptographically secure password and passphrase generator.</li>
+            <li>Security audit detecting weak and reused passwords.</li>
+            <li>Biometric unlock (Face ID, Touch ID, fingerprint) and auto-lock.</li>
+            <li>Encrypted <code>.lkvault</code> file backup and import, and CSV import from other password managers.</li>
+          </ul>
+          <h3>Lukono Pro features (iPhone and iPad)</h3>
+          <ul>
+            <li>Password AutoFill in Safari and other apps.</li>
+            <li>Encrypted sync through your own iCloud or Google Drive account.</li>
+            <li>Encrypted photos of payment cards, passports, and ID documents.</li>
+          </ul>
+          <p>
+            We may add, improve, or change features over time. The features available on other platforms may differ.
+          </p>
+        </section>
+
+        <section id="subscriptions">
+          <h2>4. Lukono Pro Subscriptions & Purchases</h2>
+          <p>
+            Lukono Pro is offered through the Apple App Store as an auto-renewing <strong>monthly</strong> or <strong>yearly</strong> subscription, or as a one-time <strong>lifetime</strong> purchase. Current prices are shown in the App Store and in the app before you buy, in your local currency.
           </p>
           <ul>
-            <li>Locally encrypted vault storage for logins, secure notes, credit cards, and digital identities.</li>
-            <li>Integrated Time-Based One-Time Password (TOTP / 2FA) authenticator code generator.</li>
-            <li>Cryptographically secure random password and passphrase generator.</li>
-            <li>Vault health auditor detecting duplicate or weak passwords.</li>
-            <li>Biometric unlock integration via operating system hardware modules (Face ID, Touch ID, Fingerprint).</li>
-            <li>Optional user-directed encrypted backup and synchronization using Google Drive AppData storage.</li>
+            <li><strong>Payment:</strong> Payment is charged to your Apple Account at confirmation of purchase, or when a free trial ends. All payments are processed by Apple; we never receive your payment details.</li>
+            <li><strong>Free trial:</strong> The yearly plan may include a 7-day free trial for eligible new subscribers, as determined by Apple. Unless you cancel at least 24 hours before the trial ends, it converts to a paid yearly subscription. Any unused portion of a free trial is forfeited when you purchase a subscription.</li>
+            <li><strong>Automatic renewal:</strong> Subscriptions renew automatically at the then-current price for the same period unless auto-renew is turned off at least 24 hours before the end of the current period. Your account is charged for renewal within 24 hours before the end of the current period.</li>
+            <li><strong>Managing and cancelling:</strong> You can manage or cancel your subscription at any time in your device's <strong>Settings &gt; [your name] &gt; Subscriptions</strong>, or from <strong>Settings &gt; Lukono Pro &gt; Manage Subscription</strong> in the app. Cancellation takes effect at the end of the current paid period.</li>
+            <li><strong>Lifetime purchase:</strong> A lifetime purchase is a one-time payment that unlocks Lukono Pro on your Apple Account for as long as we offer the Application, with no recurring charge.</li>
+            <li><strong>Refunds:</strong> Refunds are handled by Apple under its policies. You can request one at <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener noreferrer">reportaproblem.apple.com</a>. We cannot issue refunds directly.</li>
+            <li><strong>Price changes:</strong> We may change prices for future purchases. Price changes to an existing subscription follow Apple's rules, including advance notice and, where required, your consent.</li>
+            <li><strong>Family Sharing:</strong> Where enabled by Apple, the yearly subscription and the lifetime purchase can be shared with your Family Sharing group. The monthly subscription is not shared.</li>
+            <li><strong>Restoring purchases:</strong> Use <strong>Restore Purchases</strong> in the app to unlock Lukono Pro on another device signed in to the same Apple Account.</li>
+            <li><strong>When Pro ends:</strong> If your subscription expires, is cancelled, or is refunded, your vault and everything in it remain yours and accessible. Pro features stop working: AutoFill is turned off and its on-device copy is deleted, cloud sync stops (your existing backups stay in your iCloud or Google Drive and can still be restored for free), and you can no longer add new photos (existing photos remain viewable).</li>
           </ul>
         </section>
 
         <section id="acceptable-use">
-          <h2>4. Acceptable Use Policy</h2>
+          <h2>5. Acceptable Use Policy</h2>
           <p>You agree to use Lukono only for lawful purposes in accordance with these Terms. You agree not to:</p>
           <ul>
             <li>Use the Application for any unlawful, fraudulent, or malicious purpose.</li>
-            <li>Attempt to reverse engineer, decompile, disassemble, or extract source code from the Application, except where permitted by applicable open-source licenses.</li>
-            <li>Circumvent, disable, or tamper with any security or cryptographic features of the Application.</li>
+            <li>Attempt to reverse engineer, decompile, disassemble, or extract source code from the Application, except where permitted by applicable law or open-source licenses.</li>
+            <li>Circumvent, disable, or tamper with any security, cryptographic, or purchase-verification features of the Application, or attempt to obtain Lukono Pro without paying for it.</li>
             <li>Store illegal content, malicious software, or credentials obtained through unauthorized or unlawful access.</li>
           </ul>
         </section>
 
         <section id="cloud-backup">
-          <h2>5. Cloud Backup & Google Drive Integration</h2>
+          <h2>6. Cloud Sync & Backups</h2>
           <p>
-            Lukono offers an optional cloud backup feature powered by the Google Drive API. When using this feature:
+            Lukono offers optional encrypted sync through your own iCloud account or Google Drive (Lukono Pro on iPhone and iPad), and free encrypted file backups. When using these features:
           </p>
           <ul>
-            <li>Your vault is encrypted with AES-256-GCM on your device <em>prior</em> to being uploaded.</li>
-            <li>The backup file is saved strictly in Google Drive's hidden Application Data folder (<code>appDataFolder</code>) as <code>lukono_vault_sync.json</code>.</li>
-            <li>You are responsible for maintaining the security of the Google Account you use for synchronization.</li>
-            <li>Google Drive service availability, quotas, and terms are governed by Google's respective Terms of Service and Privacy Policy.</li>
+            <li>Your vault is encrypted with AES-256-GCM on your device <em>before</em> it is uploaded or exported.</li>
+            <li>With iCloud, the encrypted file <code>lukono_icloud_sync.json</code> is stored in Lukono's private container in your iCloud account.</li>
+            <li>With Google Drive, the encrypted file <code>lukono_vault_sync.json</code> is stored in Google Drive's hidden Application Data folder (<code>appDataFolder</code>), using only the <code>drive.appdata</code> scope.</li>
+            <li>You are responsible for maintaining the security of the Apple Account and Google Account you use for synchronization.</li>
+            <li>The availability, storage quotas, and terms of iCloud and Google Drive are governed by Apple's and Google's respective terms and privacy policies. We are not responsible for outages or data loss on those services.</li>
           </ul>
         </section>
 
+        <section id="autofill">
+          <h2>7. Password AutoFill</h2>
+          <p>
+            When you enable AutoFill, Lukono keeps an encrypted copy of your logins on your device so the system AutoFill feature can fill them into Safari and other apps after you unlock with Face ID, Touch ID, or your Master Password. You are responsible for checking that you are filling credentials into the correct website or app. AutoFill relies on operating-system features that Apple or Google may change, and we cannot guarantee that it works with every website or app.
+          </p>
+        </section>
+
         <section id="intellectual-property">
-          <h2>6. Intellectual Property Rights</h2>
+          <h2>8. Intellectual Property Rights</h2>
           <p>
             The Lukono name, logo, original designs, user interface, and proprietary software are owned by Shouvik Pradhan and are protected by applicable copyright, trademark, and intellectual property laws.
           </p>
           <p>
-            Subject to your compliance with these Terms, you are granted a limited, personal, non-exclusive, non-transferable, revocable license to install and use the Application on compatible devices for personal or internal organizational use.
+            Subject to your compliance with these Terms, you are granted a limited, personal, non-exclusive, non-transferable, revocable license to install and use the Application on compatible devices you own or control, for personal or internal organizational use. Your vault data is and remains yours.
+          </p>
+        </section>
+
+        <section id="third-party-terms">
+          <h2>9. Apple & Third-Party Terms</h2>
+          <p>
+            These Terms are between you and the Developer only, not Apple or Google. Apple is not responsible for the Application or its content, and has no obligation to provide maintenance or support for it. Apple and its subsidiaries are third-party beneficiaries of these Terms and may enforce them against you. Your use of iCloud, the App Store, Google Sign-In, and Google Drive is also subject to those providers' own terms.
           </p>
         </section>
 
         <section id="disclaimer">
-          <h2>7. Disclaimer of Warranties</h2>
+          <h2>10. Disclaimer of Warranties</h2>
           <div class="legal-alert">
             <p>
-              <strong>"AS IS" AND "AS AVAILABLE" BASIS:</strong> THE APPLICATION IS PROVIDED ON AN "AS IS" AND "AS AVAILABLE" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, ACCURACY, AND NON-INFRINGEMENT.
+              <strong>"AS IS" AND "AS AVAILABLE" BASIS:</strong> TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE APPLICATION IS PROVIDED ON AN "AS IS" AND "AS AVAILABLE" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, ACCURACY, AND NON-INFRINGEMENT.
             </p>
             <p style="margin-bottom:0;">
-              WE DO NOT WARRANT THAT THE OPERATION OF LUKONO WILL BE UNINTERRUPTED, BUG-FREE, OR COMPLETELY IMMUNE TO HARDWARE FAILURES, OPERATING SYSTEM INCOMPATIBILITIES, OR SECURITY THREATS ON A COMPROMISED DEVICE (SUCH AS MALWARE OR KEYLOGGERS ON ROOTED / JAILBROKEN HARDWARE).
+              WE DO NOT WARRANT THAT THE OPERATION OF LUKONO WILL BE UNINTERRUPTED, BUG-FREE, OR COMPLETELY IMMUNE TO HARDWARE FAILURES, OPERATING SYSTEM INCOMPATIBILITIES, CLOUD SERVICE OUTAGES, OR SECURITY THREATS ON A COMPROMISED DEVICE (SUCH AS MALWARE OR KEYLOGGERS ON ROOTED / JAILBROKEN HARDWARE). NOTHING IN THESE TERMS LIMITS ANY RIGHTS YOU HAVE UNDER CONSUMER PROTECTION LAWS THAT CANNOT BE WAIVED.
             </p>
           </div>
         </section>
 
         <section id="liability">
-          <h2>8. Limitation of Liability</h2>
+          <h2>11. Limitation of Liability</h2>
           <p>
             TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL SHOUVIK PRADHAN OR ANY CONTRIBUTORS BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, INCLUDING WITHOUT LIMITATION LOSS OF DATA, LOSS OF PROFITS, LOSS OF REPUTATION, SYSTEM DOWNTIME, OR HARDWARE MALFUNCTION ARISING FROM OR RELATED TO YOUR USE OF OR INABILITY TO USE THE APPLICATION.
+          </p>
+          <p>
+            TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, OUR TOTAL LIABILITY FOR ANY CLAIM RELATING TO THE APPLICATION SHALL NOT EXCEED THE AMOUNT YOU PAID FOR LUKONO PRO IN THE TWELVE (12) MONTHS BEFORE THE CLAIM AROSE.
           </p>
           <p>
             IN JURISDICTIONS WHERE LIMITATIONS OF LIABILITY FOR CONSEQUENTIAL OR INCIDENTAL DAMAGES ARE NOT PERMITTED, OUR LIABILITY SHALL BE LIMITED TO THE FULLEST EXTENT PERMITTED BY LAW.
@@ -187,22 +237,22 @@
         </section>
 
         <section id="termination">
-          <h2>9. Termination & Account Deletion</h2>
+          <h2>12. Termination & Data Deletion</h2>
           <p>
-            You may terminate this agreement at any time by deleting the Application and removing any stored backups from your Google Drive. 
+            You may stop using Lukono at any time by deleting the Application, cancelling any active subscription in your App Store settings, and removing any backups from your iCloud or Google Drive as described in our <a href="privacy.html#data-deletion">Privacy Policy</a>. Deleting the Application does not cancel a subscription.
           </p>
           <p>
-            We reserve the right to modify, suspend, or discontinue the Application or any part thereof at any time without prior notice.
+            We may modify, suspend, or discontinue the Application or any part of it. Because your vault is stored on your device, you will be able to keep using or export your data even if the Application is discontinued, for as long as it continues to run on your device.
           </p>
         </section>
 
         <section id="governing-law">
-          <h2>10. Governing Law & Contact Information</h2>
+          <h2>13. Changes, Governing Law & Contact Information</h2>
           <p>
             These Terms shall be governed by and construed in accordance with applicable laws, without giving effect to any principles of conflicts of law.
           </p>
           <p>
-            We may revise these Terms at any time by updating this document. Continued use of Lukono after modifications constitute your acceptance of the revised Terms.
+            We may revise these Terms at any time by updating this page and its "Effective Date." Continued use of Lukono after changes take effect constitutes your acceptance of the revised Terms.
           </p>
 
           <div class="contact-card">
@@ -212,6 +262,7 @@
               <strong>Developer:</strong> Shouvik Pradhan<br>
               <strong>Application:</strong> Lukono<br>
               <strong>Email:</strong> <a href="mailto:shouvikpradhan126@gmail.com">shouvikpradhan126@gmail.com</a><br>
+              <strong>App Store:</strong> <a href="https://apps.apple.com/us/app/lukono-password-manager-2fa/id6831678055" target="_blank" rel="noopener noreferrer">Lukono on the App Store</a><br>
               <strong>Website:</strong> <a href="index.html">Lukono Home</a>
             </p>
           </div>
@@ -239,8 +290,9 @@
           <ul class="footer-links">
             <li><a href="index.html#features">Features</a></li>
             <li><a href="index.html#security">Security Architecture</a></li>
-            <li><a href="index.html#drive-sync">Cloud Backup</a></li>
-            <li><a href="index.html#generator">Password Tool</a></li>
+            <li><a href="index.html#drive-sync">Cloud Sync</a></li>
+            <li><a href="index.html#pricing">Pricing</a></li>
+            <li><a href="https://apps.apple.com/us/app/lukono-password-manager-2fa/id6831678055" target="_blank" rel="noopener noreferrer">Lukono on the App Store</a></li>
           </ul>
         </div>
 
