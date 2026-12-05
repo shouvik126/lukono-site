@@ -43,6 +43,14 @@
     "url": "https://shouvik126.github.io/lukono-site/",
     "downloadUrl": "https://apps.apple.com/us/app/lukono-password-manager-2fa/id6831678055",
     "softwareVersion": "1.1.1",
+    "screenshot": [
+      "https://shouvik126.github.io/lukono-site/assets/screenshots/vault-home.png",
+      "https://shouvik126.github.io/lukono-site/assets/screenshots/item-detail.png",
+      "https://shouvik126.github.io/lukono-site/assets/screenshots/security-audit.png",
+      "https://shouvik126.github.io/lukono-site/assets/screenshots/password-generator.png",
+      "https://shouvik126.github.io/lukono-site/assets/screenshots/sync-center.png",
+      "https://shouvik126.github.io/lukono-site/assets/screenshots/lukono-pro.png"
+    ],
     "description": "Zero-knowledge, client-side AES-256-GCM encrypted password manager and RFC 6238 TOTP 2FA authenticator for iPhone and iPad with Safari AutoFill and private iCloud or Google Drive sync.",
     "author": {
       "@type": "Person",
@@ -257,6 +265,164 @@
             </svg>
             <span>Biometric Secure Enclave Unlock</span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Interactive App Screenshots Showcase
+         ========================================================================== -->
+    <section class="section showcase-section" id="screenshots">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Inside Lukono on iPhone &amp; iPad</span>
+          <h2 class="section-title">See the vault before you install.</h2>
+          <p class="section-desc">
+            Clean, fast, and dark-mode native. Explore real screens from Lukono — no accounts, no ads, and built-in 2FA right beside your logins.
+          </p>
+        </div>
+
+        <div class="showcase-layout" id="screenshotTour">
+          <!-- Device Preview -->
+          <div class="showcase-stage">
+            <div class="phone-bezel">
+              <div class="phone-notch" aria-hidden="true"></div>
+              <div class="phone-screen">
+                <img
+                  id="tourActiveImg"
+                  src="assets/screenshots/vault-home.png"
+                  alt="Lukono vault home showing logins, cards, identities, and live 2FA TOTP countdown codes"
+                >
+              </div>
+            </div>
+
+            <div class="showcase-controls">
+              <button type="button" class="tour-nav-btn" id="tourPrevBtn" aria-label="Previous screenshot">&larr; Prev</button>
+              <span class="tour-counter" id="tourCounter">1 / 6</span>
+              <button type="button" class="tour-nav-btn" id="tourNextBtn" aria-label="Next screenshot">Next &rarr;</button>
+            </div>
+          </div>
+
+          <!-- Interactive Tour Steps -->
+          <div class="tour-steps" role="tablist" aria-label="Lukono app screens">
+            <button
+              type="button"
+              class="tour-step active"
+              role="tab"
+              aria-selected="true"
+              data-src="assets/screenshots/vault-home.png"
+              data-alt="Lukono vault home showing logins, cards, identities, and live 2FA TOTP countdown codes"
+            >
+              <div class="tour-step-head">
+                <span class="tour-step-title">Vault Home &amp; Live 2FA Codes</span>
+                <span class="tour-badge tour-badge-free">Free Forever</span>
+              </div>
+              <p class="tour-step-desc">Browse unlimited logins, payment cards, secure notes, and identities with live ticking 2FA codes and instant search.</p>
+            </button>
+
+            <button
+              type="button"
+              class="tour-step"
+              role="tab"
+              aria-selected="false"
+              data-src="assets/screenshots/item-detail.png"
+              data-alt="Lukono encrypted login detail view with password strength badge, live 2FA code, and secure notes"
+            >
+              <div class="tour-step-head">
+                <span class="tour-step-title">Zero-Knowledge Item View</span>
+                <span class="tour-badge tour-badge-free">Free Forever</span>
+              </div>
+              <p class="tour-step-desc">Inspect strength status, reveal passwords safely, copy TOTP codes with auto-clearing clipboard, and verify AES-256-GCM encryption.</p>
+            </button>
+
+            <button
+              type="button"
+              class="tour-step"
+              role="tab"
+              aria-selected="false"
+              data-src="assets/screenshots/security-audit.png"
+              data-alt="Lukono offline password security audit score and flagged weak or reused credentials"
+            >
+              <div class="tour-step-head">
+                <span class="tour-step-title">Offline Password Security Audit</span>
+                <span class="tour-badge tour-badge-free">Free Forever</span>
+              </div>
+              <p class="tour-step-desc">Spot weak, missing, or reused passwords locally on your device — zero vault data ever sent over the internet.</p>
+            </button>
+
+            <button
+              type="button"
+              class="tour-step"
+              role="tab"
+              aria-selected="false"
+              data-src="assets/screenshots/password-generator.png"
+              data-alt="Lukono cryptographic password and memorable passphrase generator showing 131 bits of entropy"
+            >
+              <div class="tour-step-head">
+                <span class="tour-step-title">Password &amp; Passphrase Generator</span>
+                <span class="tour-badge tour-badge-free">Free Forever</span>
+              </div>
+              <p class="tour-step-desc">Generate high-entropy passwords or memorable word passphrases with live bit-entropy feedback and one-tap copy.</p>
+            </button>
+
+            <button
+              type="button"
+              class="tour-step"
+              role="tab"
+              aria-selected="false"
+              data-src="assets/screenshots/sync-center.png"
+              data-alt="Lukono Sync and Backup Center with iCloud Drive, Google Drive AppData sandbox, and encrypted .lkvault backups"
+            >
+              <div class="tour-step-head">
+                <span class="tour-step-title">Private iCloud, Drive &amp; .lkvault Backups</span>
+                <span class="tour-badge tour-badge-pro">Sync Pro · Files Free</span>
+              </div>
+              <p class="tour-step-desc">Sync strictly through your own iCloud or Drive AppData folder, export encrypted .lkvault files, or import CSVs in seconds.</p>
+            </button>
+
+            <button
+              type="button"
+              class="tour-step"
+              role="tab"
+              aria-selected="false"
+              data-src="assets/screenshots/lukono-pro.png"
+              data-alt="Lukono Pro upgrade sheet showing Safari AutoFill, cloud sync, encrypted card photos, and 7-day free trial"
+            >
+              <div class="tour-step-head">
+                <span class="tour-step-title">Honest Pro Upgrade &amp; Lifetime Option</span>
+                <span class="tour-badge tour-badge-pro">7-Day Trial</span>
+              </div>
+              <p class="tour-step-desc">Unlock Safari &amp; app Face ID AutoFill, cloud sync, and encrypted card &amp; ID photos from $0.99/mo, $6.99/yr, or $29.99 once.</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Thumbnail Quick Strip -->
+        <div class="tour-thumbs" aria-label="All screenshots quick switcher">
+          <button type="button" class="tour-thumb active" data-index="0" aria-label="View Vault Home screenshot">
+            <img src="assets/screenshots/vault-home.png" alt="Vault Home thumbnail" loading="lazy">
+            <span>Vault &amp; 2FA</span>
+          </button>
+          <button type="button" class="tour-thumb" data-index="1" aria-label="View Login Detail screenshot">
+            <img src="assets/screenshots/item-detail.png" alt="Item Detail thumbnail" loading="lazy">
+            <span>Item Detail</span>
+          </button>
+          <button type="button" class="tour-thumb" data-index="2" aria-label="View Security Audit screenshot">
+            <img src="assets/screenshots/security-audit.png" alt="Security Audit thumbnail" loading="lazy">
+            <span>Audit</span>
+          </button>
+          <button type="button" class="tour-thumb" data-index="3" aria-label="View Password Generator screenshot">
+            <img src="assets/screenshots/password-generator.png" alt="Password Generator thumbnail" loading="lazy">
+            <span>Generator</span>
+          </button>
+          <button type="button" class="tour-thumb" data-index="4" aria-label="View Sync Center screenshot">
+            <img src="assets/screenshots/sync-center.png" alt="Sync Center thumbnail" loading="lazy">
+            <span>Sync &amp; Import</span>
+          </button>
+          <button type="button" class="tour-thumb" data-index="5" aria-label="View Lukono Pro screenshot">
+            <img src="assets/screenshots/lukono-pro.png" alt="Lukono Pro thumbnail" loading="lazy">
+            <span>Lukono Pro</span>
+          </button>
         </div>
       </div>
     </section>

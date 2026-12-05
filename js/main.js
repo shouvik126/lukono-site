@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initPasswordGenerator();
   initTotpTicker();
   initFaqAccordion();
+  initScreenshotTour();
 });
 
 /* ==========================================================================
@@ -208,3 +209,64 @@ function showToast(message) {
 
 // Global expose for inline helpers if needed
 window.showToast = showToast;
+
+/* ==========================================================================
+   Interactive App Screenshot Tour
+   ========================================================================== */
+function initScreenshotTour() {
+  const activeImg = document.getElementById('tourActiveImg');
+  const counter = document.getElementById('tourCounter');
+  const prevBtn = document.getElementById('tourPrevBtn');
+  const nextBtn = document.getElementById('tourNextBtn');
+  const steps = Array.from(document.querySelectorAll('.tour-step'));
+  const thumbs = Array.from(document.querySelectorAll('.tour-thumb'));
+
+  if (!activeImg || steps.length === 0) return;
+
+  let currentIndex = 0;
+
+  function selectStep(index) {
+    currentIndex = (index + steps.length) % steps.length;
+    const step = steps[currentIndex];
+    const nextSrc = step.getAttribute('data-src');
+    const nextAlt = step.getAttribute('data-alt') || '';
+
+    steps.forEach((s, i) => {
+      const isSelected = i === currentIndex;
+      s.classList.toggle('active', isSelected);
+      s.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+    });
+
+    thumbs.forEach((t, i) => {
+      t.classList.toggle('active', i === currentIndex);
+    });
+
+    if (counter) {
+      counter.textContent = `${currentIndex + 1} / ${steps.length}`;
+    }
+
+    if (nextSrc && activeImg.getAttribute('src') !== nextSrc) {
+      activeImg.style.opacity = '0.35';
+      setTimeout(() => {
+        activeImg.setAttribute('src', nextSrc);
+        activeImg.setAttribute('alt', nextAlt);
+        activeImg.style.opacity = '1';
+      }, 90);
+    }
+  }
+
+  steps.forEach((step, idx) => {
+    step.addEventListener('click', () => selectStep(idx));
+  });
+
+  thumbs.forEach((thumb, idx) => {
+    thumb.addEventListener('click', () => selectStep(idx));
+  });
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => selectStep(currentIndex - 1));
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => selectStep(currentIndex + 1));
+  }
+}
