@@ -1141,6 +1141,11 @@ code, pre {
   color: var(--text-secondary);
   font-size: 1rem;
   line-height: 1.75;
+  min-width: 0;
+}
+
+.legal-content a {
+  overflow-wrap: anywhere;
 }
 
 .legal-content h2 {
@@ -1297,7 +1302,7 @@ code, pre {
    ========================================================================== */
 @media (max-width: 992px) {
   .legal-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
   }
   .legal-toc-wrapper {
@@ -1734,5 +1739,63 @@ code, pre {
   }
   .tour-thumbs {
     gap: 0.6rem;
+  }
+}
+
+/* ==========================================================================
+   Press Kit Grids
+   ========================================================================== */
+.press-asset-grid {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.press-asset-card,
+.press-screen-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.press-asset-card:hover,
+.press-screen-card:hover {
+  border-color: var(--border-card-hover);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.press-screens-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 2rem;
+}
+
+.press-screen-card img {
+  width: 100%;
+  aspect-ratio: 1206 / 2622;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+  .press-asset-grid {
+    grid-template-columns: 1fr;
+  }
+  .press-screens-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
