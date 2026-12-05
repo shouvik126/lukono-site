@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shouvik126.github.io/lukono-site/sitemap.xml

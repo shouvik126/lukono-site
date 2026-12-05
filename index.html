@@ -7,16 +7,54 @@
   <meta name="description" content="Lukono is a zero-knowledge password manager and 2FA authenticator. Encrypted on your device with AES-256-GCM, with AutoFill in Safari and apps and private sync through your own iCloud or Google Drive. No accounts, no servers, no tracking.">
   <meta name="keywords" content="password manager, autofill, zero knowledge, AES-256, 2FA authenticator, iCloud sync, Google Drive sync, private vault, Lukono">
   <meta name="author" content="Shouvik Pradhan">
+  <meta name="apple-itunes-app" content="app-id=6831678055">
+  <link rel="canonical" href="https://shouvik126.github.io/lukono-site/">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/lukono_logo.png">
   <link rel="apple-touch-icon" href="assets/lukono_logo.png">
 
   <!-- Open Graph / Social Meta -->
-  <meta property="og:title" content="Lukono — Zero-Knowledge Password & Identity Vault">
-  <meta property="og:description" content="Client-side encrypted password manager with AutoFill and a built-in 2FA authenticator. Private iCloud and Google Drive sync. Zero server honeypots.">
-  <meta property="og:image" content="assets/lukono_logo.png">
+  <meta property="og:site_name" content="Lukono">
+  <meta property="og:url" content="https://shouvik126.github.io/lukono-site/">
+  <meta property="og:title" content="Lukono — Zero-Knowledge Password &amp; 2FA Vault">
+  <meta property="og:description" content="Client-side AES-256-GCM password manager &amp; 2FA authenticator for iPhone and iPad. Face ID AutoFill, private iCloud &amp; Google Drive sync, zero central servers.">
+  <meta property="og:image" content="https://shouvik126.github.io/lukono-site/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lukono zero-knowledge password manager and 2FA authenticator for iPhone and iPad">
   <meta property="og:type" content="website">
+
+  <!-- Twitter / X Card Meta -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lukono — Zero-Knowledge Password &amp; 2FA Vault">
+  <meta name="twitter:description" content="Offline-first password manager &amp; built-in 2FA authenticator for iPhone &amp; iPad. Free unlimited vault, Pro from $0.99/mo or $29.99 lifetime.">
+  <meta name="twitter:image" content="https://shouvik126.github.io/lukono-site/assets/og-card.png">
+  <meta name="twitter:image:alt" content="Lukono zero-knowledge password manager and 2FA authenticator">
+
+  <!-- Structured Data (SoftwareApplication) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Lukono: Password Manager & 2FA",
+    "operatingSystem": "iOS, iPadOS",
+    "applicationCategory": "SecurityApplication",
+    "url": "https://shouvik126.github.io/lukono-site/",
+    "downloadUrl": "https://apps.apple.com/us/app/lukono-password-manager-2fa/id6831678055",
+    "softwareVersion": "1.1.1",
+    "description": "Zero-knowledge, client-side AES-256-GCM encrypted password manager and RFC 6238 TOTP 2FA authenticator for iPhone and iPad with Safari AutoFill and private iCloud or Google Drive sync.",
+    "author": {
+      "@type": "Person",
+      "name": "Shouvik Pradhan"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
 
   <!-- Google Fonts: Outfit (Headings) & Inter (Body) & JetBrains Mono (Specs) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -84,23 +122,23 @@
 
         <!-- CTA Buttons -->
         <div class="hero-cta-group" id="download">
-          <a href="#download-info" class="download-badge-btn" id="playStoreBadge">
-            <svg viewBox="0 0 24 24">
-              <path d="M3.609 1.814L13.793 12 3.61 22.186A2.298 2.298 0 0 1 3 20.575V3.425c0-.64.225-1.228.609-1.611zM15.207 13.414l2.455 2.455-12.77 7.375 10.315-9.83zm0-2.828L4.892.756 17.662 8.13l-2.455 2.456zm1.414 1.414l3.754-2.167c.904-.522.904-1.372 0-1.894l-3.754-2.167-2.121 2.121 2.121 2.107z"/>
-            </svg>
-            <div>
-              <span class="badge-sub">Available for Android</span>
-              <span class="badge-title">Google Play</span>
-            </div>
-          </a>
-
           <a href="https://apps.apple.com/us/app/lukono-password-manager-2fa/id6831678055" class="download-badge-btn" id="appStoreBadge" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24">
               <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.61-.75 1.04-1.8 0.92-2.85-.9.04-2.02.6-2.66 1.34-.56.64-1.05 1.71-.92 2.74 1.02.08 2.05-.48 2.66-1.23z"/>
             </svg>
             <div>
-              <span class="badge-sub">Download on the</span>
-              <span class="badge-title">App Store</span>
+              <span class="badge-sub">iPhone &amp; iPad · App Store</span>
+              <span class="badge-title">Download Free</span>
+            </div>
+          </a>
+
+          <a href="mailto:shouvikpradhan126@gmail.com?subject=Lukono%20Android%20Waitlist&body=Please%20notify%20me%20when%20Lukono%20launches%20on%20Google%20Play." class="download-badge-btn is-coming-soon" id="playStoreBadge">
+            <svg viewBox="0 0 24 24">
+              <path d="M3.609 1.814L13.793 12 3.61 22.186A2.298 2.298 0 0 1 3 20.575V3.425c0-.64.225-1.228.609-1.611zM15.207 13.414l2.455 2.455-12.77 7.375 10.315-9.83zm0-2.828L4.892.756 17.662 8.13l-2.455 2.456zm1.414 1.414l3.754-2.167c.904-.522.904-1.372 0-1.894l-3.754-2.167-2.121 2.121 2.121 2.107z"/>
+            </svg>
+            <div>
+              <span class="badge-sub">Coming Soon · Notify Me</span>
+              <span class="badge-title">Android Waitlist</span>
             </div>
           </a>
 
