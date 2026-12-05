@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security Architecture &amp; Threat Model | Lukono Password Vault</title>
+  <meta name="description" content="Technical security whitepaper and threat model for Lukono: PBKDF2-HMAC-SHA256 key derivation, AES-256-GCM vault &amp; metadata encryption, iOS Keychain AutoFill isolation, and zero-server cloud sync.">
+  <meta name="author" content="Shouvik Pradhan">
+  <meta name="apple-itunes-app" content="app-id=6831678055">
+  <link rel="canonical" href="https://shouvik126.github.io/lukono-site/security.html">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/lukono_logo.png">
+  <link rel="apple-touch-icon" href="assets/lukono_logo.png">
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:site_name" content="Lukono">
+  <meta property="og:url" content="https://shouvik126.github.io/lukono-site/security.html">
+  <meta property="og:title" content="Lukono Security Architecture &amp; Threat Model">
+  <meta property="og:description" content="How Lukono encrypts credentials, hides SQLite metadata, isolates iOS Face ID AutoFill keys, and syncs without central servers.">
+  <meta property="og:image" content="https://shouvik126.github.io/lukono-site/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:type" content="article">
+
+  <!-- Twitter / X Card Meta -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lukono Security Architecture &amp; Threat Model">
+  <meta name="twitter:description" content="Zero-server password manager security specification: AES-256-GCM, PBKDF2-HMAC-SHA256, Keychain biometryCurrentSet isolation, and threat model.">
+  <meta name="twitter:image" content="https://shouvik126.github.io/lukono-site/assets/og-card.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-link" id="brandLogo">
+        <img src="assets/lukono_logo.png" alt="Lukono Logo" class="brand-logo">
+        <span class="brand-title">Lukono</span>
+        <span class="brand-badge">Vault</span>
+      </a>
+
+      <nav>
+        <ul class="nav-menu" id="navMenu">
+          <li class="nav-item"><a href="index.html#screenshots">App Tour</a></li>
+          <li class="nav-item"><a href="index.html#features">Features</a></li>
+          <li class="nav-item"><a href="security.html" class="active">Security Spec</a></li>
+          <li class="nav-item"><a href="index.html#pricing">Pricing</a></li>
+          <li class="nav-item"><a href="privacy.html">Privacy</a></li>
+          <li class="nav-item"><a href="terms.html">Terms</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://apps.apple.com/us/app/lukono-password-manager-2fa/id6831678055" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Get Lukono</a>
+        <button class="mobile-toggle" aria-label="Toggle Navigation menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Header -->
+  <header class="legal-page-header">
+    <div class="container">
+      <span class="section-tag">Technical Whitepaper &amp; Threat Model</span>
+      <h1 class="section-title">Lukono Security Architecture</h1>
+      <div class="legal-header-meta">
+        <span><strong>App Version:</strong> 1.1.1 (iOS &amp; iPadOS)</span>
+        <span><strong>Cipher:</strong> AES-256-GCM + PBKDF2-HMAC-SHA256</span>
+        <span><strong>Servers Operated:</strong> None (0)</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <main class="container">
+    <div class="legal-layout">
+      <!-- Table of Contents -->
+      <aside class="legal-toc-wrapper">
+        <div class="legal-toc-title">Architecture Spec</div>
+        <ul class="legal-toc-links">
+          <li><a href="#summary">1. Zero-Honeypot Design</a></li>
+          <li><a href="#cryptography">2. Key Derivation &amp; Cipher</a></li>
+          <li><a href="#sqlite-blindness">3. Encrypted SQLite Metadata</a></li>
+          <li><a href="#autofill-isolation">4. iOS AutoFill &amp; Keychain</a></li>
+          <li><a href="#cloud-sync">5. Cloud Sync &amp; .lkvault Backups</a></li>
+          <li><a href="#device-hygiene">6. Clipboard, Photos &amp; Lock</a></li>
+          <li><a href="#verification">7. Closed-Source Transparency</a></li>
+          <li><a href="#threat-model">8. Honest Threat Model</a></li>
+          <li><a href="#disclosure">9. Vulnerability Disclosure</a></li>
+        </ul>
+      </aside>
+
+      <!-- Technical Content -->
+      <article class="legal-content">
+        <section id="summary">
+          <h2>1. Why Zero Central Servers Matter</h2>
+          <p>
+            Traditional cloud password managers store millions of users' encrypted vaults inside one vendor-operated backend. Even when individual vaults use client-side encryption, that centralized database creates a high-value honeypot for credential stuffing, targeted breaches, metadata correlation, and infrastructure compromises.
+          </p>
+          <p>
+            <strong>Lukono takes a fundamentally different path:</strong> there is no Lukono user account, no Lukono server infrastructure, and no vendor database. Your vault stays locally on your iPhone or iPad, and optional cloud synchronization goes straight between your device and your own Apple iCloud or Google Drive account.
+          </p>
+          <div class="legal-alert legal-alert-success">
+            <strong>Architectural Core:</strong> Even if Lukono's website or developer infrastructure were ever compromised, there are zero customer vaults, zero master key hashes, and zero email addresses stored anywhere on our side to leak.
+          </div>
+        </section>
+
+        <section id="cryptography">
+          <h2>2. Key Derivation &amp; Cryptographic Primitives</h2>
+          <p>
+            Every secret created in Lukono is protected locally before touching SQLite, the AutoFill container, an exported <code>.lkvault</code> archive, or cloud storage.
+          </p>
+
+          <div class="comparison-table-wrapper" style="margin: 1.5rem 0 2rem;">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Component</th>
+                  <th class="highlight">Lukono Implementation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Key Derivation (KDF)</strong></td>
+                  <td class="highlight"><code>PBKDF2-HMAC-SHA256</code> &bull; <code>100,000</code> iterations</td>
+                </tr>
+                <tr>
+                  <td><strong>Master Salt</strong></td>
+                  <td class="highlight"><code>256-bit</code> (32 bytes) generated via CSPRNG (<code>Random.secure()</code>)</td>
+                </tr>
+                <tr>
+                  <td><strong>Vault Cipher</strong></td>
+                  <td class="highlight"><code>AES-256-GCM</code> authenticated encryption (256-bit derived key)</td>
+                </tr>
+                <tr>
+                  <td><strong>Nonce / IV</strong></td>
+                  <td class="highlight">Fresh <code>96-bit</code> (12 bytes) CSPRNG IV generated per encrypted payload</td>
+                </tr>
+                <tr>
+                  <td><strong>Key Verification</strong></td>
+                  <td class="highlight">Encrypted verification constant (never stores plaintext password)</td>
+                </tr>
+                <tr>
+                  <td><strong>2FA Authenticator</strong></td>
+                  <td class="highlight">RFC 6238 TOTP (SHA-1, 6 digits, 30-second window) computed offline</td>
+                </tr>
+                <tr>
+                  <td><strong>Password Generator</strong></td>
+                  <td class="highlight">OS CSPRNG (<code>Random.secure()</code>) + local Shannon entropy audit</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>How Vault Unlock Verification Works</h3>
+          <p>
+            Lukono never stores your Master Password or a reversible copy of it. During vault setup, the app generates a 32-byte random salt and derives a 256-bit master key via 100,000 rounds of PBKDF2-HMAC-SHA256. It then encrypts a fixed verification constant using AES-256-GCM and stores only the salt and encrypted verification token in the iOS Keychain. Entering your password on lock/unlock re-derives the key and validates decryption of that token locally.
+          </p>
+        </section>
+
+        <section id="sqlite-blindness">
+          <h2>3. Encrypted SQLite Metadata &amp; Reinstall Hygiene</h2>
+          <p>
+            A subtle weakness in some local vaults is leaving item titles, websites, categories, or types in plaintext database columns while encrypting only the password column.
+          </p>
+          <ul>
+            <li><strong>Metadata Blindness:</strong> Lukono packs each item's <code>title</code>, <code>category</code>, and <code>type</code> (login, card, note, or identity) inside a <code>__meta</code> object within the encrypted JSON payload before running AES-256-GCM.</li>
+            <li><strong>Neutral Database Columns:</strong> On disk in SQLite (<code>lukono_vault.db</code>), rows write only neutral placeholder values (<code>type = 'item'</code>, empty <code>title</code>, <code>null</code> category) alongside ciphertext and IV.</li>
+            <li><strong>Cryptographic Tombstones:</strong> Permanently purged items wipe all encrypted blobs and metadata fields, leaving only a non-sensitive tombstone row so deletions propagate cleanly across synced devices without resurrecting deleted entries.</li>
+            <li><strong>Fresh-Install Keychain Sanitation:</strong> Because iOS Keychain items can persist across app deletion and reinstall, Lukono verifies an app-sandbox install marker paired with database existence and purges stale orphaned Keychain entries on clean reinstalls.</li>
+          </ul>
+        </section>
+
+        <section id="autofill-isolation">
+          <h2>4. iOS AutoFill Extension &amp; Keychain Isolation</h2>
+          <p>
+            iOS runs Safari and app AutoFill inside a separate sandboxed Credential Provider extension (<code>com.shouvikpradhan.lukono.autofill</code>), isolated from the main Flutter app process.
+          </p>
+          <ul>
+            <li><strong>Encrypted Shared Container:</strong> When AutoFill is enabled (Lukono Pro), the app verifies the active master key and writes an AES-256-GCM encrypted credential envelope (<code>autofill_vault.json</code>) to the shared App Group protected with iOS <code>completeFileProtectionUntilFirstUserAuthentication</code>.</li>
+            <li><strong>Zero Plaintext at Rest:</strong> The extension never reads plaintext credentials from disk. Unlocking inside AutoFill either derives the key via PBKDF2-HMAC-SHA256 from your Master Password or unlocks the Keychain biometric item.</li>
+            <li><strong>Strict Biometric Binding:</strong> In the AutoFill extension, the optional biometric key is sealed using Apple's <code>SecAccessControlCreateWithFlags</code> with <code>kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly</code> and <code>.biometryCurrentSet</code>. That means the key cannot leave the device via iCloud Keychain backups, requires a device passcode, and automatically invalidates if Face ID or Touch ID enrollments change.</li>
+            <li><strong>QuickType Bar Minimization:</strong> System keyboard suggestions (<code>ASCredentialIdentityStore</code>) receive only non-secret service identifiers (domain/URL and username) — passwords and TOTP secrets are never registered in the system identity store.</li>
+            <li><strong>Automatic Wipe on Disable:</strong> Disabling AutoFill, resetting the vault, or Pro expiring clears the encrypted AutoFill envelope, removes QuickType identities, and deletes the extension's Keychain biometric entry.</li>
+          </ul>
+        </section>
+
+        <section id="cloud-sync">
+          <h2>5. Cloud Sync Isolation &amp; Encrypted <code>.lkvault</code> Backups</h2>
+          <p>
+            Cloud synchronization is completely optional. Whether you use Google Drive, iCloud Drive, or manual <code>.lkvault</code> file exports, payloads are encrypted locally before leaving the app.
+          </p>
+          <ul>
+            <li><strong>Google Drive AppData Sandbox:</strong> Lukono requests strictly the restricted <code>https://www.googleapis.com/auth/drive.appdata</code> scope and writes only <code>lukono_vault_sync.json</code> into a hidden, app-isolated folder. Lukono cannot view, list, or modify any of your personal Drive documents, photos, or folders.</li>
+            <li><strong>Private iCloud Container:</strong> When iCloud sync is used on Apple devices, Lukono writes <code>lukono_icloud_sync.json</code> strictly to its own private iCloud ubiquity container under your Apple ID.</li>
+            <li><strong>Key-Mismatch Protection:</strong> Syncing compares cryptographic verification tokens before merging encrypted rows with Last-Write-Wins conflict resolution, alerting you explicitly if another device used a different Master Password.</li>
+            <li><strong><code>.lkvault</code> File Exports:</strong> Manual encrypted backups (<code>LUKONO_BACKUP_V1</code>) wrap your encrypted rows, salt, and verification token inside an outer AES-256-GCM envelope before invoking the OS share sheet, and automatically delete temporary export files from device cache immediately afterward.</li>
+          </ul>
+        </section>
+
+        <section id="device-hygiene">
+          <h2>6. Device Hygiene: Clipboard, Document Photos &amp; Auto-Lock</h2>
+          <ul>
+            <li><strong>30-Second Conditional Clipboard Clear:</strong> Copying a password or 2FA code sets a 30-second timer that clears the system clipboard only if it still holds the copied secret (preventing unintended deletion of something else you copied later).</li>
+            <li><strong>Encrypted Card &amp; ID Photos:</strong> Captured payment card and ID images are compressed locally (max 1280px), cropped in-app, and encrypted directly inside your vault payload — never saved to your iOS Photo Library. Temporary camera/picker cache files are erased immediately after reading bytes into memory.</li>
+            <li><strong>Inactivity Auto-Lock &amp; Memory Zeroing:</strong> Configurable inactivity auto-lock wipes active keys when the vault locks, and AutoFill sync buffers explicitly zero copied key byte arrays after writing envelopes.</li>
+            <li><strong>On-Device CSV Migration:</strong> Importing CSV exports from Apple Passwords, Chrome, Bitwarden, 1Password, or Firefox runs 100% locally on-device with zero network uploads.</li>
+          </ul>
+        </section>
+
+        <section id="verification">
+          <h2>7. Closed-Source Transparency &amp; Independent Verification</h2>
+          <div class="legal-alert">
+            <strong>Honest Disclosure:</strong> Lukono's application source repository is currently private. While independent open-source code review is not yet available, you can verify Lukono's privacy claims externally without trusting marketing copy alone:
+          </div>
+          <ul>
+            <li><strong>Apple App Privacy Nutrition Label:</strong> Verified on the App Store as <strong>Data Not Collected</strong>. StoreKit 2 purchases are processed directly by Apple; Lukono embeds zero analytics, crash-reporting, or ad-tracking SDKs.</li>
+            <li><strong>iOS App Privacy Report &amp; Network Inspection:</strong> Run iOS <em>Settings &rarr; Privacy &amp; Security &rarr; App Privacy Report</em> or monitor traffic via a local DNS/proxy tool (such as NextDNS, Charles, or Proxyman). Unless you manually sign into Google Drive for optional Pro sync, Lukono makes <strong>zero outbound network connections</strong> to any Lukono domain or API.</li>
+            <li><strong>Google OAuth Scope Verification:</strong> During Google Sign-In consent, verify that Lukono requests only hidden app data storage (<code>drive.appdata</code>) and never requests Drive read/write access to personal files.</li>
+          </ul>
+        </section>
+
+        <section id="threat-model">
+          <h2>8. Honest Threat Model</h2>
+          <p>
+            No security tool solves every risk. Below is the clear boundary between what Lukono protects you from and what remains in your control.
+          </p>
+
+          <div class="comparison-table-wrapper" style="margin: 1.5rem 0;">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th style="width: 34%;">Threat Scenario</th>
+                  <th class="highlight" style="width: 66%;">Protection &amp; Reality</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Vendor / Cloud Breach</strong></td>
+                  <td class="highlight"><span class="check-icon">&#10003;</span> <strong>Protected:</strong> Zero Lukono servers exist. Even if iCloud or Google Drive AppData storage were exposed, attackers obtain only AES-256-GCM ciphertext.</td>
+                </tr>
+                <tr>
+                  <td><strong>Device Storage Inspection</strong></td>
+                  <td class="highlight"><span class="check-icon">&#10003;</span> <strong>Protected:</strong> Vault secrets and item titles/categories are AES-256-GCM encrypted in SQLite; AutoFill copies use AES-256-GCM + iOS File Protection.</td>
+                </tr>
+                <tr>
+                  <td><strong>Cross-App / Ad Tracking</strong></td>
+                  <td class="highlight"><span class="check-icon">&#10003;</span> <strong>Protected:</strong> Zero analytics, ad, or telemetry SDKs; clipboard auto-clears after 30s.</td>
+                </tr>
+                <tr>
+                  <td><strong>Weak Master Password</strong></td>
+                  <td class="highlight"><strong>User Responsibility:</strong> An attacker with offline access to your backup can attempt brute-force guessing against PBKDF2-HMAC-SHA256 (100,000 rounds). Always use a strong, unique passphrase.</td>
+                </tr>
+                <tr>
+                  <td><strong>Forgotten Master Password</strong></td>
+                  <td class="highlight"><strong>No Recovery Backdoor:</strong> Nobody can reset your password or decrypt your vault without it. Export periodic <code>.lkvault</code> backups and store your Master Password safely.</td>
+                </tr>
+                <tr>
+                  <td><strong>Unlocked Device / Malware</strong></td>
+                  <td class="highlight"><strong>OS Boundary:</strong> Keep a strong iOS device passcode, avoid compromised/jailbroken OS environments, and delete plaintext CSV exports immediately after importing.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="disclosure">
+          <h2>9. Security Questions &amp; Vulnerability Disclosure</h2>
+          <p>
+            If you discover a security bug, cryptographic concern, or privacy issue in Lukono or this website, please report it responsibly so it can be investigated and fixed promptly.
+          </p>
+          <div class="contact-card">
+            <h3 style="margin-top: 0; color: var(--accent);">Security Contact</h3>
+            <p style="margin-bottom: 0.5rem;">
+              <strong>Developer:</strong> Shouvik Pradhan<br>
+              <strong>Email:</strong> <a href="mailto:shouvikpradhan126@gmail.com?subject=Lukono%20Security%20Report">shouvikpradhan126@gmail.com</a>
+            </p>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0;">
+              Please include reproduction steps, iOS version, and app version when reporting an issue.
+            </p>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-link">
+            <img src="assets/lukono_logo.png" alt="Lukono Logo" class="brand-logo">
+            <span class="brand-title">Lukono</span>
+          </a>
+          <p>
+            Zero-knowledge, client-side encrypted password &amp; identity manager. Built for absolute privacy and personal security.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html#screenshots">App Tour</a></li>
+            <li><a href="index.html#features">Features</a></li>
+            <li><a href="security.html">Security Architecture</a></li>
+            <li><a href="index.html#pricing">Pricing</a></li>
+            <li><a href="https://apps.apple.com/us/app/lukono-password-manager-2fa/id6831678055" target="_blank" rel="noopener noreferrer">Lukono on the App Store</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Compliance &amp; Legal</h4>
+          <ul class="footer-links">
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="privacy.html#google-api-policy">Google API Limited Use</a></li>
+            <li><a href="privacy.html#data-deletion">Data Deletion Policy</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Support</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:shouvikpradhan126@gmail.com">Contact Developer</a></li>
+            <li><a href="index.html#faq">Frequently Asked Questions</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          &copy; 2026 Lukono. Developed by Shouvik Pradhan. All rights reserved.
+        </div>
+        <div style="font-size: 0.8rem; color: var(--text-dim);">
+          Adheres to Google API Services User Data Policy (Limited Use) &bull; AES-256-GCM
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
